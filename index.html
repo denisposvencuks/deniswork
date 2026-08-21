@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя Стартовая Страница</title>
+    <!-- Официальный источник иконок от Google (Google Fonts) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;    
+            justify-content: center; 
+            position: relative;
+            overflow-x: hidden; 
+        }
+
+        /* Фоновое изображение с размытием */
+        body::before {
+            content: "";
+            position: fixed;
+            top: -30px; left: -30px; right: -30px; bottom: -30px;
+            background-image: url('Gemini_Generated_Image_.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: blur(10px); 
+            z-index: -2;
+        }
+
+        /* Наложение: затемнение 25% и белая туманность 20% */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0, 0, 0, 0.25); 
+            background-image: linear-gradient(to top, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.05)); 
+            z-index: -1;
+            pointer-events: none; 
+        }
+
+        h1 {
+            color: #202124;
+            margin-bottom: 40px;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 10px 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            z-index: 1;
+        }
+
+        .grid-container {
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: center; 
+            gap: 15px; 
+            max-width: 900px;
+            width: 100%;
+            z-index: 1; 
+            padding: 10px 0;
+        }
+
+        .service-card {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 10px;
+            text-decoration: none;
+            color: #3c4043;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+            
+            display: flex;
+            flex-direction: column; 
+            align-items: center;    
+            justify-content: center;
+            
+            /* СТРОГО ФИКСИРОВАННЫЕ РАЗМЕРЫ 110x100 */
+            width: 110px;
+            height: 100px;
+            box-sizing: border-box; 
+            
+            border-left: 4px solid var(--brand-color, #1a73e8);
+            text-align: center;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15), 0 4px 8px var(--brand-color);
+            transform: translateY(-5px);
+            background-color: #ffffff;
+        }
+
+        .service-card:hover .service-title {
+            color: var(--brand-color, #1a73e8);
+        }
+
+        .material-symbols-outlined {
+            font-size: 30px;
+            margin-right: 0; 
+            margin-bottom: 8px;
+            color: var(--brand-color, #5f6368);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover .material-symbols-outlined {
+            transform: scale(1.15);
+        }
+
+        .service-title {
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.2; 
+            transition: color 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-container">
+        <a href="https://script.google.com/macros/s/AKfycbxtWKYr9hcAAgojP4ISQZcWbgt_Rz8TKLh8NgqmQyKsr3vHt4-znHBVR1TUoOJZXh4i/exec" target="_blank" class="service-card" style="--brand-color: #f9ab00;">
+            <span class="material-symbols-outlined">info</span>
+            <span class="service-title">Информация</span>
+        </a>
+        <a href="https://script.google.com/macros/s/AKfycbzyOw9VGoyVbL6rJAIhHUiqaDGbuPXTng4ozC2-lqpKFNPpe4S-5N2QGfQLSx2vJIpu/exec" target="_blank" class="service-card" style="--brand-color: #0f9d58;">
+            <span class="material-symbols-outlined">calendar_check</span>
+            <span class="service-title">TA2</span>
+        </a>
+        <a href="https://script.google.com/macros/s/AKfycby59xiMMT5eiiIT8Lnpt2qgKfmEDNDwiFIaH04FL-5Nku3AJXIO2WKzN1S5J7CnlEUyuA/exec" target="_blank" class="service-card" style="--brand-color: #0f9d58;">
+            <span class="material-symbols-outlined">calendar_check</span>
+            <span class="service-title">TA4</span>
+        </a>
+        <a href="https://gemini.google.com/" target="_blank" class="service-card" style="--brand-color: #8e24aa;">
+            <span class="material-symbols-outlined">auto_awesome</span>
+            <span class="service-title">Gemini</span>
+        </a>
+        <a href="https://notebooklm.google.com/" target="_blank" class="service-card" style="--brand-color: #3949ab;">
+            <span class="material-symbols-outlined">menu_book</span>
+            <span class="service-title">Gemini Notebook</span>
+        </a>
+        <a href="https://mail.google.com/" target="_blank" class="service-card" style="--brand-color: #ea4335;">
+            <span class="material-symbols-outlined">mail</span>
+            <span class="service-title">Почта</span>
+        </a>
+        <a href="https://calendar.google.com/" target="_blank" class="service-card" style="--brand-color: #4285f4;">
+            <span class="material-symbols-outlined">calendar_month</span>
+            <span class="service-title">Календарь</span>
+        </a>
+        <a href="https://calendar.google.com/calendar/u/0/r/tasks" target="_blank" class="service-card" style="--brand-color: #4285f4;">
+            <span class="material-symbols-outlined">task_alt</span>
+            <span class="service-title">Задачи</span>
+        </a>
+        <a href="https://keep.google.com/" target="_blank" class="service-card" style="--brand-color: #f9ab00;">
+            <span class="material-symbols-outlined">lightbulb</span>
+            <span class="service-title">Заметки</span>
+        </a>
+        <a href="https://drive.google.com/" target="_blank" class="service-card" style="--brand-color: #34a853;">
+            <span class="material-symbols-outlined">cloud</span>
+            <span class="service-title">Диск</span>
+        </a>
+        <a href="https://docs.google.com/" target="_blank" class="service-card" style="--brand-color: #4285f4;">
+            <span class="material-symbols-outlined">description</span>
+            <span class="service-title">Документы</span>
+        </a>
+        <a href="https://docs.google.com/spreadsheets/" target="_blank" class="service-card" style="--brand-color: #0f9d58;">
+            <span class="material-symbols-outlined">table_view</span>
+            <span class="service-title">Таблицы</span>
+        </a>
+        <a href="https://docs.google.com/presentation/" target="_blank" class="service-card" style="--brand-color: #f4b400;">
+            <span class="material-symbols-outlined">slideshow</span>
+            <span class="service-title">Презентации</span>
+        </a>
+        <a href="https://docs.google.com/forms/" target="_blank" class="service-card" style="--brand-color: #7248b9;">
+            <span class="material-symbols-outlined">format_list_bulleted</span>
+            <span class="service-title">Формы</span>
+        </a>
+        <a href="https://photos.google.com/" target="_blank" class="service-card" style="--brand-color: #ff0055;">
+            <span class="material-symbols-outlined">photo</span>
+            <span class="service-title">Фото</span>
+        </a>
+        <a href="https://translate.google.com/" target="_blank" class="service-card" style="--brand-color: #4285f4;">
+            <span class="material-symbols-outlined">translate</span>
+            <span class="service-title">Переводчик</span>
+        </a>
+        <a href="https://meet.google.com/" target="_blank" class="service-card" style="--brand-color: #00897b;">
+            <span class="material-symbols-outlined">videocam</span>
+            <span class="service-title">Meet</span>
+        </a>
+        <a href="https://chat.google.com/" target="_blank" class="service-card" style="--brand-color: #00897b;">
+            <span class="material-symbols-outlined">chat</span>
+            <span class="service-title">Чат</span>
+        </a>
+    </div>
+</body>
+</html>
