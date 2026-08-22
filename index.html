@@ -4,15 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Моя Стартовая Страница</title>
-    <!-- Официальный источник иконок от Google (Google Fonts) -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <!-- Официальные Google Fonts: Exo 2 и иконки Material Symbols -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300..800;1,300..800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+    
     <style>
+        * {
+            font-family: 'Exo 2', sans-serif;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             min-height: 100vh;
             margin: 0;
             padding: 40px 20px;
-            box-sizing: border-box;
             display: flex;
             flex-direction: column;
             align-items: center;    
@@ -45,18 +51,125 @@
             pointer-events: none; 
         }
 
-        h1 {
-            color: #202124;
-            margin-bottom: 40px;
-            font-weight: 500;
-            background: rgba(255, 255, 255, 0.7);
-            padding: 10px 30px;
-            border-radius: 20px;
-            backdrop-filter: blur(5px);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        /* Блок 24-часовых часов и даты (без фона, белый шрифт) */
+        .clock-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            z-index: 1;
+            user-select: none;
+        }
+
+        .clock-time {
+            font-size: 88px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: 3px;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .clock-date {
+            font-size: 20px;
+            font-weight: 400;
+            color: #f1f3f4;
+            margin-top: 10px;
+            text-transform: capitalize;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Блок поисковой строки */
+        .search-container {
+            width: 100%;
+            max-width: 680px;
+            margin-bottom: 30px;
             z-index: 1;
         }
 
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 6px 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+            border: 2px solid transparent;
+        }
+
+        .search-box:focus-within {
+            box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+            background-color: #ffffff;
+            border-color: #1a73e8;
+            transform: translateY(-2px);
+        }
+
+        /* Стиль при включенном режиме ИИ */
+        .search-box.ai-mode {
+            border-color: #8e24aa;
+        }
+
+        .search-box.ai-mode:focus-within {
+            box-shadow: 0 8px 24px rgba(142, 36, 170, 0.25);
+            border-color: #8e24aa;
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 16px;
+            color: #202124;
+            padding: 10px 12px;
+            font-weight: 500;
+        }
+
+        .search-btn, .ai-toggle-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            color: #5f6368;
+        }
+
+        .search-btn:hover {
+            background-color: rgba(0, 0, 0, 0.06);
+            color: #1a73e8;
+        }
+
+        /* Кнопка переключения ИИ */
+        .ai-toggle-btn {
+            margin-right: 4px;
+            position: relative;
+        }
+
+        .ai-toggle-btn:hover {
+            background-color: rgba(142, 36, 170, 0.08);
+            color: #8e24aa;
+        }
+
+        .ai-toggle-btn.active {
+            background: linear-gradient(135deg, #8e24aa, #1a73e8);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(142, 36, 170, 0.4);
+        }
+
+        .ai-toggle-btn.active:hover {
+            opacity: 0.9;
+        }
+
+        /* Сетка сервисов */
         .grid-container {
             display: flex;
             flex-wrap: wrap; 
@@ -86,7 +199,6 @@
             /* СТРОГО ФИКСИРОВАННЫЕ РАЗМЕРЫ 110x100 */
             width: 110px;
             height: 100px;
-            box-sizing: border-box; 
             
             border-left: 4px solid var(--brand-color, #1a73e8);
             text-align: center;
@@ -103,11 +215,17 @@
         }
 
         .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined' !important;
             font-size: 30px;
             margin-right: 0; 
             margin-bottom: 8px;
             color: var(--brand-color, #5f6368);
             transition: transform 0.3s ease;
+        }
+
+        .search-box .material-symbols-outlined {
+            font-size: 24px;
+            margin-bottom: 0;
         }
 
         .service-card:hover .material-symbols-outlined {
@@ -123,6 +241,33 @@
     </style>
 </head>
 <body>
+
+    <!-- Блок 24-часового времени и даты -->
+    <div class="clock-container">
+        <div id="clockTime" class="clock-time">00:00</div>
+        <div id="clockDate" class="clock-date">Понедельник, 1 января</div>
+    </div>
+
+    <!-- Поисковая строка -->
+    <div class="search-container">
+        <form id="searchForm" class="search-box" action="https://www.google.com/search" method="GET" target="_blank">
+            <button type="button" id="aiToggleBtn" class="ai-toggle-btn" title="Переключить: Режим ИИ Google" onclick="toggleAIMode()">
+                <span class="material-symbols-outlined">auto_awesome</span>
+            </button>
+            <input type="text" name="q" id="searchInput" class="search-input" placeholder="Поиск в Google..." autofocus autocomplete="off" required>
+            
+            <!-- Точные параметры для активации Режима ИИ (udm=50) -->
+            <input type="hidden" name="udm" id="udmParam" value="50" disabled>
+            <input type="hidden" name="aep" id="aepParam" value="1" disabled>
+            <input type="hidden" name="ntc" id="ntcParam" value="1" disabled>
+
+            <button type="submit" class="search-btn" title="Искать">
+                <span class="material-symbols-outlined">search</span>
+            </button>
+        </form>
+    </div>
+
+    <!-- Сетка карточек -->
     <div class="grid-container">
         <a href="https://script.google.com/macros/s/AKfycbxtWKYr9hcAAgojP4ISQZcWbgt_Rz8TKLh8NgqmQyKsr3vHt4-znHBVR1TUoOJZXh4i/exec" target="_blank" class="service-card" style="--brand-color: #f9ab00;">
             <span class="material-symbols-outlined">info</span>
@@ -197,5 +342,57 @@
             <span class="service-title">Чат</span>
         </a>
     </div>
+
+    <!-- Скрипты часов и переключения поиска -->
+    <script>
+        // Обновление 24-часового времени и даты
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('clockTime').textContent = `${hours}:${minutes}`;
+
+            const options = { weekday: 'long', day: 'numeric', month: 'long' };
+            document.getElementById('clockDate').textContent = now.toLocaleDateString('ru-RU', options);
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // Переключение режимов поиска
+        let isAIMode = false;
+
+        function toggleAIMode() {
+            isAIMode = !isAIMode;
+            const btn = document.getElementById('aiToggleBtn');
+            const searchBox = document.getElementById('searchForm');
+            const input = document.getElementById('searchInput');
+            
+            const udmParam = document.getElementById('udmParam');
+            const aepParam = document.getElementById('aepParam');
+            const ntcParam = document.getElementById('ntcParam');
+
+            if (isAIMode) {
+                btn.classList.add('active');
+                searchBox.classList.add('ai-mode');
+                input.placeholder = 'Поиск в Режиме ИИ Google...';
+                
+                // Активируем параметры вкладки Режим ИИ (udm=50)
+                udmParam.disabled = false;
+                aepParam.disabled = false;
+                ntcParam.disabled = false;
+            } else {
+                btn.classList.remove('active');
+                searchBox.classList.remove('ai-mode');
+                input.placeholder = 'Поиск в Google...';
+                
+                // Отключаем параметры для обычного поиска
+                udmParam.disabled = true;
+                aepParam.disabled = true;
+                ntcParam.disabled = true;
+            }
+            input.focus();
+        }
+    </script>
 </body>
 </html>
