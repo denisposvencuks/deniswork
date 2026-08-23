@@ -27,7 +27,6 @@
             overflow-x: hidden; 
         }
 
-        /* Фоновое изображение с размытием */
         body::before {
             content: "";
             position: fixed;
@@ -41,7 +40,6 @@
             transform: translate3d(0, 0, 0);
         }
 
-        /* Наложение: затемнение 25% и белая туманность 20% */
         body::after {
             content: "";
             position: fixed;
@@ -53,7 +51,6 @@
             transform: translate3d(0, 0, 0);
         }
 
-        /* Блок 24-часовых часов и даты */
         .clock-container {
             display: flex;
             flex-direction: column;
@@ -85,7 +82,6 @@
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
         }
 
-        /* Обертка для поисковой строки и кнопок управления */
         .search-wrapper {
             display: flex;
             align-items: center;
@@ -97,10 +93,9 @@
             z-index: 1;
         }
 
-        /* Блок поисковой строки */
         .search-container {
             flex: 1;
-            min-width: 0; /* Предотвращает выталкивание элементов из флекса */
+            min-width: 0;
             max-width: 640px;
         }
 
@@ -122,7 +117,6 @@
             transform: translateY(-2px);
         }
 
-        /* Стиль при включенном режиме ИИ */
         .search-box.ai-mode {
             border-color: #8e24aa;
         }
@@ -163,7 +157,6 @@
             color: #1a73e8;
         }
 
-        /* Кнопка переключения ИИ */
         .ai-toggle-btn {
             margin-right: 2px;
             position: relative;
@@ -191,7 +184,6 @@
             opacity: 0.9;
         }
 
-        /* Универсальные круглые кнопки управления */
         .icon-btn {
             background-color: rgba(255, 255, 255, 0.94);
             border: none;
@@ -222,7 +214,6 @@
             color: inherit;
         }
 
-        /* Контейнер карточек: Режим Сетки */
         .cards-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(95px, 105px));
@@ -242,7 +233,7 @@
             text-decoration: none;
             color: #3c4043;
             box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-            transition: transform 0.25s cubic-bezier(.25,.8,.25,1), box-shadow 0.25s cubic-bezier(.25,.8,.25,1), background-color 0.25s ease, opacity 0.2s ease;
+            transition: transform 0.25s cubic-bezier(.25,.8,.25,1), box-shadow 0.25s cubic-bezier(.25,.8,.25,1), background-color 0.25s ease, opacity 0.2s ease, border-color 0.2s ease;
             
             display: flex;
             flex-direction: column; 
@@ -255,6 +246,22 @@
             
             border-left: 3px solid var(--brand-color, #1a73e8);
             text-align: center;
+            cursor: grab;
+            user-select: none;
+        }
+
+        .service-card:active {
+            cursor: grabbing;
+        }
+
+        .service-card.dragging {
+            opacity: 0.35;
+            transform: scale(0.92);
+        }
+
+        .service-card.drag-over {
+            border: 2px dashed #1a73e8 !important;
+            box-shadow: 0 0 10px rgba(26, 115, 232, 0.35);
         }
 
         .service-card.removing {
@@ -279,6 +286,7 @@
             margin-bottom: 5px;
             color: var(--brand-color, #5f6368);
             transition: transform 0.25s ease, color 0.2s ease;
+            pointer-events: none;
         }
 
         .search-box .material-symbols-outlined {
@@ -299,9 +307,9 @@
             overflow: hidden;
             text-overflow: ellipsis;
             max-width: 92%;
+            pointer-events: none;
         }
 
-        /* Кнопка удаления */
         .delete-card-btn {
             position: absolute;
             top: 2px;
@@ -329,7 +337,6 @@
             color: #d93025 !important;
         }
 
-        /* Режим Списка (2 колонки) */
         .cards-container.list-mode {
             grid-template-columns: repeat(2, 1fr);
             max-width: 740px;
@@ -361,7 +368,6 @@
             transform: translateY(-50%);
         }
 
-        /* Модальные окна */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -506,10 +512,9 @@
         .modal-btn.cancel { background-color: #f1f3f4; color: #3c4043; }
         .modal-btn.save { background-color: #1a73e8; color: #ffffff; }
 
-        /* Оптимизация под мобильные экраны */
         @media (max-width: 480px) {
             body {
-                padding: 20px 6px; /* Уменьшили боковые отступы экрана */
+                padding: 20px 6px;
             }
             .clock-time {
                 font-size: 60px;
@@ -518,7 +523,7 @@
                 font-size: 15px;
             }
             .search-wrapper {
-                gap: 6px; /* Компактный отступ между поиском и кнопками */
+                gap: 6px;
             }
             .icon-btn {
                 width: 38px;
@@ -565,13 +570,11 @@
 </head>
 <body>
 
-    <!-- Блок 24-часового времени и даты -->
     <div class="clock-container">
         <div id="clockTime" class="clock-time">00:00</div>
         <div id="clockDate" class="clock-date">Понедельник, 1 января</div>
     </div>
 
-    <!-- Поисковая строка и кнопки управления -->
     <div class="search-wrapper">
         <div class="search-container">
             <form id="searchForm" class="search-box" action="https://www.google.com/search" method="GET" target="_blank">
@@ -580,7 +583,6 @@
                 </button>
                 <input type="text" name="q" id="searchInput" class="search-input" placeholder="Поиск в Google..." autofocus autocomplete="off" required>
                 
-                <!-- Точные параметры для Режима ИИ (udm=50) -->
                 <input type="hidden" name="udm" id="udmParam" value="50" disabled>
                 <input type="hidden" name="aep" id="aepParam" value="1" disabled>
                 <input type="hidden" name="ntc" id="ntcParam" value="1" disabled>
@@ -591,21 +593,17 @@
             </form>
         </div>
 
-        <!-- Кнопка добавления нового сервиса -->
         <button type="button" class="icon-btn" title="Добавить сервис" onclick="requestPinForAdd()">
             <span class="material-symbols-outlined">add</span>
         </button>
 
-        <!-- Кнопка переключения вида (сетка / список) -->
         <button type="button" id="layoutToggleBtn" class="icon-btn" title="Переключить вид: Сетка / Список" onclick="toggleLayoutMode()">
             <span id="layoutIcon" class="material-symbols-outlined">view_agenda</span>
         </button>
     </div>
 
-    <!-- Контейнер карточек (динамический из Google Таблицы) -->
     <div id="cardsContainer" class="cards-container"></div>
 
-    <!-- Модальное окно запроса ПИН-кода -->
     <div id="pinModalOverlay" class="modal-overlay">
         <div class="modal-content" style="max-width: 320px; text-align: center;">
             <div class="modal-title" style="justify-content: center;">
@@ -622,7 +620,6 @@
         </div>
     </div>
 
-    <!-- Модальное окно добавления ссылки -->
     <div id="modalOverlay" class="modal-overlay">
         <div class="modal-content">
             <div class="modal-title">
@@ -660,11 +657,9 @@
         </div>
     </div>
 
-    <!-- Скрипты -->
     <script>
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyCc1rxhh58e4JfSPlx9nAFbjALnNG0vHzD9Ckbc0i2wD0riWYzHrZNSHYPRdEJ-BgviQ/exec';
 
-        // НАСТРОЙТЕ СЕКРЕТНЫЙ ПИН-КОД ЗДЕСЬ
         const ACCESS_PIN = '1234';
 
         const AVAILABLE_ICONS = [
@@ -691,6 +686,8 @@
         let selectedIcon = 'link';
         let currentServices = [];
         let pendingAction = null;
+        let draggedIndex = null;
+        let isDragging = false;
 
         function sendToGoogleScript(params) {
             const query = new URLSearchParams(params).toString();
@@ -735,7 +732,62 @@
                 card.target = '_blank';
                 card.id = `card-${index}`;
                 card.className = 'service-card';
+                card.setAttribute('draggable', 'true');
                 card.style.setProperty('--brand-color', item.color || '#1a73e8');
+
+                // Предотвращаем открытие ссылки при случайном клике во время перетаскивания
+                card.addEventListener('click', (e) => {
+                    if (isDragging) {
+                        e.preventDefault();
+                    }
+                });
+
+                // Обработчики Drag and Drop
+                card.addEventListener('dragstart', (e) => {
+                    draggedIndex = index;
+                    isDragging = true;
+                    card.classList.add('dragging');
+                    e.dataTransfer.effectAllowed = 'move';
+                    e.dataTransfer.setData('text/plain', index);
+                });
+
+                card.addEventListener('dragend', () => {
+                    card.classList.remove('dragging');
+                    document.querySelectorAll('.service-card').forEach(el => el.classList.remove('drag-over'));
+                    setTimeout(() => { isDragging = false; }, 50);
+                });
+
+                card.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
+                    if (draggedIndex !== index) {
+                        card.classList.add('drag-over');
+                    }
+                });
+
+                card.addEventListener('dragleave', () => {
+                    card.classList.remove('drag-over');
+                });
+
+                card.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    card.classList.remove('drag-over');
+                    
+                    if (draggedIndex !== null && draggedIndex !== index) {
+                        const movedItem = currentServices.splice(draggedIndex, 1)[0];
+                        currentServices.splice(index, 0, movedItem);
+
+                        localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
+                        renderCards();
+
+                        // Сохранение нового порядка в Google Таблицу
+                        sendToGoogleScript({
+                            action: 'reorder',
+                            data: JSON.stringify(currentServices),
+                            t: Date.now()
+                        });
+                    }
+                });
 
                 card.innerHTML = `
                     <span class="material-symbols-outlined">${item.icon || 'link'}</span>
@@ -890,7 +942,6 @@
             if (e.target.id === 'pinModalOverlay') closePinModal();
         });
 
-        // Обновление 24-часового времени и даты
         function updateClock() {
             const now = new Date();
             const hours = String(now.getHours()).padStart(2, '0');
@@ -904,7 +955,6 @@
         updateClock();
         setInterval(updateClock, 1000);
 
-        // Переключение режимов поиска (Обычный / ИИ)
         let isAIMode = false;
 
         function toggleAIMode() {
@@ -937,7 +987,6 @@
             input.focus();
         }
 
-        // Переключение вида (Сетка / Список) с сохранением состояния
         function applyLayout(mode) {
             const container = document.getElementById('cardsContainer');
             const icon = document.getElementById('layoutIcon');
@@ -958,7 +1007,6 @@
             applyLayout(newMode);
         }
 
-        // Восстановление сохраненного режима при загрузке страницы
         const savedLayout = localStorage.getItem('homepage_layout_second') || 'grid';
         applyLayout(savedLayout);
         fetchServices();
