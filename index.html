@@ -85,14 +85,14 @@
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
         }
 
-        /* Обертка для поисковой строки и кнопки переключения вида */
+        /* Обертка для поисковой строки и кнопок управления */
         .search-wrapper {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            gap: 10px;
             width: 100%;
-            max-width: 740px;
+            max-width: 760px;
             margin-bottom: 24px;
             z-index: 1;
         }
@@ -100,7 +100,8 @@
         /* Блок поисковой строки */
         .search-container {
             flex: 1;
-            max-width: 680px;
+            min-width: 0; /* Предотвращает выталкивание элементов из флекса */
+            max-width: 640px;
         }
 
         .search-box {
@@ -133,6 +134,7 @@
 
         .search-input {
             flex: 1;
+            min-width: 0;
             border: none;
             outline: none;
             background: transparent;
@@ -153,6 +155,7 @@
             border-radius: 50%;
             transition: all 0.2s ease;
             color: #5f6368;
+            flex-shrink: 0;
         }
 
         .search-btn:hover {
@@ -188,8 +191,8 @@
             opacity: 0.9;
         }
 
-        /* Кнопка переключения вида (сетка / список) */
-        .layout-toggle-btn {
+        /* Универсальные круглые кнопки управления */
+        .icon-btn {
             background-color: rgba(255, 255, 255, 0.94);
             border: none;
             outline: none;
@@ -206,20 +209,20 @@
             flex-shrink: 0;
         }
 
-        .layout-toggle-btn:hover {
+        .icon-btn:hover {
             background-color: #ffffff;
             box-shadow: 0 6px 16px rgba(0,0,0,0.18);
             transform: translateY(-2px);
             color: #1a73e8;
         }
 
-        .layout-toggle-btn .material-symbols-outlined {
+        .icon-btn .material-symbols-outlined {
             font-size: 22px;
             margin: 0;
             color: inherit;
         }
 
-        /* Базовый контейнер карточек: Режим Сетки */
+        /* Контейнер карточек: Режим Сетки */
         .cards-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(95px, 105px));
@@ -239,7 +242,7 @@
             text-decoration: none;
             color: #3c4043;
             box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-            transition: transform 0.25s cubic-bezier(.25,.8,.25,1), box-shadow 0.25s cubic-bezier(.25,.8,.25,1), background-color 0.25s ease;
+            transition: transform 0.25s cubic-bezier(.25,.8,.25,1), box-shadow 0.25s cubic-bezier(.25,.8,.25,1), background-color 0.25s ease, opacity 0.2s ease;
             
             display: flex;
             flex-direction: column; 
@@ -248,9 +251,15 @@
             
             width: 100%;
             height: 84px;
+            position: relative;
             
             border-left: 3px solid var(--brand-color, #1a73e8);
             text-align: center;
+        }
+
+        .service-card.removing {
+            transform: scale(0.7) !important;
+            opacity: 0 !important;
         }
 
         .service-card:hover {
@@ -292,6 +301,34 @@
             max-width: 92%;
         }
 
+        /* Кнопка удаления */
+        .delete-card-btn {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: none;
+            border: none;
+            color: #9aa0a6;
+            cursor: pointer;
+            padding: 2px;
+            display: none;
+            border-radius: 50%;
+        }
+
+        .delete-card-btn .material-symbols-outlined {
+            font-size: 16px;
+            margin: 0;
+            color: inherit;
+        }
+
+        .service-card:hover .delete-card-btn {
+            display: flex;
+        }
+
+        .delete-card-btn:hover {
+            color: #d93025 !important;
+        }
+
         /* Режим Списка (2 колонки) */
         .cards-container.list-mode {
             grid-template-columns: repeat(2, 1fr);
@@ -315,26 +352,180 @@
 
         .cards-container.list-mode .service-title {
             font-size: 13.5px;
-            max-width: 100%;
+            max-width: 85%;
         }
+
+        .cards-container.list-mode .delete-card-btn {
+            top: 50%;
+            right: 8px;
+            transform: translateY(-50%);
+        }
+
+        /* Модальные окна */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 16px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 24px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 12px 36px rgba(0,0,0,0.25);
+        }
+
+        .modal-title {
+            margin: 0 0 16px 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: #202124;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-title .material-symbols-outlined {
+            color: #1a73e8;
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #5f6368;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1.5px solid #dadce0;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .icons-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            max-height: 180px;
+            overflow-y: auto;
+            padding: 8px;
+            background: #f8f9fa;
+            border: 1.5px solid #dadce0;
+            border-radius: 10px;
+        }
+
+        .icon-opt {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 38px;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #ffffff;
+            border: 1px solid transparent;
+        }
+
+        .icon-opt:hover {
+            border-color: #1a73e8;
+            background: #e8f0fe;
+        }
+
+        .icon-opt.selected {
+            border-color: #1a73e8;
+            background: #1a73e8;
+            color: #ffffff;
+        }
+
+        .icon-opt .material-symbols-outlined {
+            font-size: 20px;
+            margin: 0;
+            color: inherit;
+        }
+
+        .color-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .color-picker {
+            -webkit-appearance: none;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            background: none;
+            padding: 0;
+        }
+
+        .color-picker::-webkit-color-swatch-wrapper { padding: 0; }
+        .color-picker::-webkit-color-swatch {
+            border: 1px solid #dadce0;
+            border-radius: 50%;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-btn {
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        .modal-btn.cancel { background-color: #f1f3f4; color: #3c4043; }
+        .modal-btn.save { background-color: #1a73e8; color: #ffffff; }
 
         /* Оптимизация под мобильные экраны */
         @media (max-width: 480px) {
             body {
-                padding: 20px 8px 40px 8px;
+                padding: 20px 6px; /* Уменьшили боковые отступы экрана */
             }
             .clock-time {
-                font-size: 64px;
+                font-size: 60px;
             }
             .clock-date {
                 font-size: 15px;
             }
             .search-wrapper {
-                gap: 8px;
+                gap: 6px; /* Компактный отступ между поиском и кнопками */
             }
-            .layout-toggle-btn {
-                width: 40px;
-                height: 40px;
+            .icon-btn {
+                width: 38px;
+                height: 38px;
+            }
+            .icon-btn .material-symbols-outlined {
+                font-size: 20px;
             }
             .cards-container {
                 grid-template-columns: repeat(3, 1fr);
@@ -366,6 +557,9 @@
             .cards-container.list-mode .service-title {
                 font-size: 12px;
             }
+            .icons-picker-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
         }
     </style>
 </head>
@@ -377,7 +571,7 @@
         <div id="clockDate" class="clock-date">Понедельник, 1 января</div>
     </div>
 
-    <!-- Поисковая строка и кнопка переключения вида -->
+    <!-- Поисковая строка и кнопки управления -->
     <div class="search-wrapper">
         <div class="search-container">
             <form id="searchForm" class="search-box" action="https://www.google.com/search" method="GET" target="_blank">
@@ -397,97 +591,305 @@
             </form>
         </div>
 
-        <button type="button" id="layoutToggleBtn" class="layout-toggle-btn" title="Переключить вид: Сетка / Список" onclick="toggleLayoutMode()">
+        <!-- Кнопка добавления нового сервиса -->
+        <button type="button" class="icon-btn" title="Добавить сервис" onclick="requestPinForAdd()">
+            <span class="material-symbols-outlined">add</span>
+        </button>
+
+        <!-- Кнопка переключения вида (сетка / список) -->
+        <button type="button" id="layoutToggleBtn" class="icon-btn" title="Переключить вид: Сетка / Список" onclick="toggleLayoutMode()">
             <span id="layoutIcon" class="material-symbols-outlined">view_agenda</span>
         </button>
     </div>
 
-    <!-- Контейнер карточек (сетка / список) -->
-    <div id="cardsContainer" class="cards-container">
-        <a href="https://script.google.com/macros/s/AKfycbxtWKYr9hcAAgojP4ISQZcWbgt_Rz8TKLh8NgqmQyKsr3vHt4-znHBVR1TUoOJZXh4i/exec" target="_blank" class="service-card" style="--brand-color: #f9ab00;">
-            <span class="material-symbols-outlined">info</span>
-            <span class="service-title">Информация</span>
-        </a>
-        <a href="https://script.google.com/macros/s/AKfycbyrP81n_MgN2_-WbPSRNzjhrTO8HxtZYt52hdv-LGKR3E-BwaKlo5DE8EFcRsmGM7UL/exec" target="_blank" class="service-card" style="--brand-color: #0f9d58;">
-            <span class="material-symbols-outlined">calendar_check</span>
-            <span class="service-title">TA1</span>
-        </a>
-        <a href="https://script.google.com/macros/s/AKfycbzyOw9VGoyVbL6rJAIhHUiqaDGbuPXTng4ozC2-lqpKFNPpe4S-5N2QGfQLSx2vJIpu/exec" target="_blank" class="service-card" style="--brand-color: #0f9d58;">
-            <span class="material-symbols-outlined">calendar_check</span>
-            <span class="service-title">TA2</span>
-        </a>
-        <a href="https://script.google.com/macros/s/AKfycby59xiMMT5eiiIT8Lnpt2qgKfmEDNDwiFIaH04FL-5Nku3AJXIO2WKzN1S5J7CnlEUyuA/exec" target="_blank" class="service-card" style="--brand-color: #0f9d58;">
-            <span class="material-symbols-outlined">calendar_check</span>
-            <span class="service-title">TA4</span>
-        </a>
-        <a href="https://gemini.google.com/" target="_blank" class="service-card" style="--brand-color: #8e24aa;">
-            <span class="material-symbols-outlined">auto_awesome</span>
-            <span class="service-title">Gemini</span>
-        </a>
-        <a href="https://notebooklm.google.com/" target="_blank" class="service-card" style="--brand-color: #3949ab;">
-            <span class="material-symbols-outlined">menu_book</span>
-            <span class="service-title">NotebookLM</span>
-        </a>
-        <a href="https://studio.workspace.google.com/" target="_blank" class="service-card" style="--brand-color: #A745FC;">
-            <span class="material-symbols-outlined">workspaces</span>
-            <span class="service-title">Workspace studio</span>
-        </a>
-        <a href="https://mail.google.com/" target="_blank" class="service-card" style="--brand-color: #ea4335;">
-            <span class="material-symbols-outlined">mail</span>
-            <span class="service-title">Почта</span>
-        </a>
-        <a href="https://calendar.google.com/" target="_blank" class="service-card" style="--brand-color: #4285f4;">
-            <span class="material-symbols-outlined">calendar_month</span>
-            <span class="service-title">Календарь</span>
-        </a>
-        <a href="https://calendar.google.com/calendar/u/0/r/tasks" target="_blank" class="service-card" style="--brand-color: #4285f4;">
-            <span class="material-symbols-outlined">task_alt</span>
-            <span class="service-title">Задачи</span>
-        </a>
-        <a href="https://keep.google.com/" target="_blank" class="service-card" style="--brand-color: #f9ab00;">
-            <span class="material-symbols-outlined">lightbulb</span>
-            <span class="service-title">Заметки</span>
-        </a>
-        <a href="https://drive.google.com/" target="_blank" class="service-card" style="--brand-color: #34a853;">
-            <span class="material-symbols-outlined">cloud</span>
-            <span class="service-title">Диск</span>
-        </a>
-        <a href="https://docs.google.com/" target="_blank" class="service-card" style="--brand-color: #4285f4;">
-            <span class="material-symbols-outlined">description</span>
-            <span class="service-title">Документы</span>
-        </a>
-        <a href="https://docs.google.com/spreadsheets/" target="_blank" class="service-card" style="--brand-color: #0f9d58;">
-            <span class="material-symbols-outlined">table_view</span>
-            <span class="service-title">Таблицы</span>
-        </a>
-        <a href="https://docs.google.com/presentation/" target="_blank" class="service-card" style="--brand-color: #f4b400;">
-            <span class="material-symbols-outlined">slideshow</span>
-            <span class="service-title">Презентации</span>
-        </a>
-        <a href="https://docs.google.com/forms/" target="_blank" class="service-card" style="--brand-color: #7248b9;">
-            <span class="material-symbols-outlined">format_list_bulleted</span>
-            <span class="service-title">Формы</span>
-        </a>
-        <a href="https://photos.google.com/" target="_blank" class="service-card" style="--brand-color: #ff0055;">
-            <span class="material-symbols-outlined">photo</span>
-            <span class="service-title">Фото</span>
-        </a>
-        <a href="https://translate.google.com/" target="_blank" class="service-card" style="--brand-color: #4285f4;">
-            <span class="material-symbols-outlined">translate</span>
-            <span class="service-title">Переводчик</span>
-        </a>
-        <a href="https://meet.google.com/" target="_blank" class="service-card" style="--brand-color: #00897b;">
-            <span class="material-symbols-outlined">videocam</span>
-            <span class="service-title">Meet</span>
-        </a>
-        <a href="https://chat.google.com/" target="_blank" class="service-card" style="--brand-color: #00897b;">
-            <span class="material-symbols-outlined">chat</span>
-            <span class="service-title">Чат</span>
-        </a>
+    <!-- Контейнер карточек (динамический из Google Таблицы) -->
+    <div id="cardsContainer" class="cards-container"></div>
+
+    <!-- Модальное окно запроса ПИН-кода -->
+    <div id="pinModalOverlay" class="modal-overlay">
+        <div class="modal-content" style="max-width: 320px; text-align: center;">
+            <div class="modal-title" style="justify-content: center;">
+                <span class="material-symbols-outlined">lock</span>
+                Введите код доступа
+            </div>
+            <div class="form-group">
+                <input type="password" id="pinInput" class="form-control" placeholder="ПИН-код" autocomplete="off" style="text-align: center; font-size: 18px; letter-spacing: 4px;">
+            </div>
+            <div class="modal-actions" style="justify-content: center;">
+                <button type="button" class="modal-btn cancel" onclick="closePinModal()">Отмена</button>
+                <button type="button" class="modal-btn save" onclick="verifyPin()">Войти</button>
+            </div>
+        </div>
     </div>
 
-    <!-- Скрипты часов, поиска и переключения вида -->
+    <!-- Модальное окно добавления ссылки -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-title">
+                <span class="material-symbols-outlined">add_link</span>
+                Добавить сервис
+            </div>
+            
+            <div class="form-group">
+                <label for="siteTitle">Название</label>
+                <input type="text" id="siteTitle" class="form-control" placeholder="Например: GitHub" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label for="siteUrl">URL Ссылка</label>
+                <input type="url" id="siteUrl" class="form-control" placeholder="https://..." autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label>Цвет бренда</label>
+                <div class="color-row">
+                    <input type="color" id="siteColor" class="color-picker" value="#1a73e8">
+                    <span id="siteColorHex" style="font-size: 13px; color: #5f6368; font-weight: 500;">#1a73e8</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Выберите иконку</label>
+                <div id="iconsGrid" class="icons-picker-grid"></div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="modal-btn cancel" onclick="closeAddModal()">Отмена</button>
+                <button type="button" class="modal-btn save" onclick="saveNewService()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Скрипты -->
     <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyCc1rxhh58e4JfSPlx9nAFbjALnNG0vHzD9Ckbc0i2wD0riWYzHrZNSHYPRdEJ-BgviQ/exec';
+
+        // НАСТРОЙТЕ СЕКРЕТНЫЙ ПИН-КОД ЗДЕСЬ
+        const ACCESS_PIN = '1234';
+
+        const AVAILABLE_ICONS = [
+            'mail', 'calendar_month', 'task_alt', 'lightbulb', 'cloud', 'web',
+            'description', 'table_view', 'slideshow', 'format_list_bulleted', 'photo',
+            'translate', 'videocam', 'chat', 'play_circle', 'library_music', 'map',
+            'public', 'shop', 'newspaper', 'contacts', 'password', 'account_balance_wallet',
+            'code', 'flight', 'bar_chart', 'auto_awesome', 'menu_book', 'workspaces',
+            'link', 'bookmark', 'star', 'folder', 'terminal', 'developer_board',
+            'smart_toy', 'home', 'settings', 'search', 'shopping_cart', 'favorite',
+            'build', 'palette', 'camera', 'headphones', 'movie', 'sports_esports',
+            'fitness_center', 'restaurant', 'local_cafe', 'flight_takeoff', 'directions_car',
+            'train', 'local_shipping', 'security', 'verified', 'language', 'extension',
+            'bolt', 'science', 'psychology', 'construction', 'dns', 'router', 'devices',
+            'phone_iphone', 'watch', 'laptop', 'tv', 'speaker', 'videogame_asset', 'casino', 'pest_control',
+            'payments', 'receipt_long', 'analytics', 'trending_up', 'savings', 'account_balance',
+            'storefront', 'inventory_2', 'badge', 'support_agent', 'campaign', 'pie_chart',
+            'school', 'history_edu', 'import_contacts', 'emoji_objects', 'verified_user',
+            'shield', 'lock', 'key', 'vpn_key', 'hub', 'lan', 'wifi',
+            'storage', 'cloud_sync', 'download', 'upload', 'sync', 'refresh', 'update',
+            'domain', 'apartment', 'location_city', 'agriculture', 'factory', 'warehouse'
+        ];
+
+        let selectedIcon = 'link';
+        let currentServices = [];
+        let pendingAction = null;
+
+        function sendToGoogleScript(params) {
+            const query = new URLSearchParams(params).toString();
+            const beacon = new Image();
+            beacon.src = `${SCRIPT_URL}?${query}`;
+        }
+
+        async function fetchServices() {
+            const local = localStorage.getItem('homepage_links_db');
+            if (local) {
+                try {
+                    currentServices = JSON.parse(local);
+                } catch (e) {
+                    currentServices = [];
+                }
+            } else {
+                currentServices = [];
+            }
+            renderCards();
+
+            try {
+                const response = await fetch(SCRIPT_URL + '?t=' + Date.now());
+                const data = await response.json();
+                
+                if (Array.isArray(data)) {
+                    currentServices = data;
+                    localStorage.setItem('homepage_links_db', JSON.stringify(data));
+                    renderCards();
+                }
+            } catch (err) {
+                console.warn('Фоновое обновление пропущено:', err);
+            }
+        }
+
+        function renderCards() {
+            const container = document.getElementById('cardsContainer');
+            container.innerHTML = '';
+
+            currentServices.forEach((item, index) => {
+                const card = document.createElement('a');
+                card.href = item.url;
+                card.target = '_blank';
+                card.id = `card-${index}`;
+                card.className = 'service-card';
+                card.style.setProperty('--brand-color', item.color || '#1a73e8');
+
+                card.innerHTML = `
+                    <span class="material-symbols-outlined">${item.icon || 'link'}</span>
+                    <span class="service-title">${item.title}</span>
+                    <button type="button" class="delete-card-btn" title="Удалить" onclick="requestPinForDelete(event, ${index})">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function requestPinForAdd() {
+            pendingAction = 'add';
+            openPinModal();
+        }
+
+        function requestPinForDelete(event, index) {
+            event.preventDefault();
+            event.stopPropagation();
+            pendingAction = { type: 'delete', index: index };
+            openPinModal();
+        }
+
+        function openPinModal() {
+            document.getElementById('pinInput').value = '';
+            document.getElementById('pinModalOverlay').classList.add('active');
+            document.getElementById('pinInput').focus();
+        }
+
+        function closePinModal() {
+            document.getElementById('pinModalOverlay').classList.remove('active');
+            pendingAction = null;
+        }
+
+        function verifyPin() {
+            const enteredPin = document.getElementById('pinInput').value;
+            if (enteredPin === ACCESS_PIN) {
+                const action = pendingAction;
+                closePinModal();
+                
+                if (action === 'add') {
+                    openAddModal();
+                } else if (action && action.type === 'delete') {
+                    executeDelete(action.index);
+                }
+            } else {
+                alert('Неверный код доступа!');
+                document.getElementById('pinInput').value = '';
+                document.getElementById('pinInput').focus();
+            }
+        }
+
+        document.getElementById('pinInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') verifyPin();
+        });
+
+        function executeDelete(index) {
+            const cardElement = document.getElementById(`card-${index}`);
+            if (cardElement) {
+                cardElement.classList.add('removing');
+            }
+
+            const target = currentServices[index];
+
+            setTimeout(() => {
+                currentServices.splice(index, 1);
+                localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
+                renderCards();
+            }, 180);
+
+            sendToGoogleScript({
+                action: 'delete',
+                id: target.id || '',
+                url: target.url,
+                t: Date.now()
+            });
+        }
+
+        function initIconsGrid() {
+            const grid = document.getElementById('iconsGrid');
+            grid.innerHTML = '';
+            AVAILABLE_ICONS.forEach(icon => {
+                const opt = document.createElement('div');
+                opt.className = `icon-opt ${icon === selectedIcon ? 'selected' : ''}`;
+                opt.innerHTML = `<span class="material-symbols-outlined">${icon}</span>`;
+                opt.onclick = () => {
+                    document.querySelectorAll('.icon-opt').forEach(el => el.classList.remove('selected'));
+                    opt.classList.add('selected');
+                    selectedIcon = icon;
+                };
+                grid.appendChild(opt);
+            });
+        }
+
+        function openAddModal() {
+            document.getElementById('siteTitle').value = '';
+            document.getElementById('siteUrl').value = '';
+            document.getElementById('siteColor').value = '#1a73e8';
+            document.getElementById('siteColorHex').textContent = '#1a73e8';
+            selectedIcon = 'link';
+            initIconsGrid();
+            document.getElementById('modalOverlay').classList.add('active');
+            document.getElementById('siteTitle').focus();
+        }
+
+        function closeAddModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+
+        document.getElementById('siteColor').addEventListener('input', (e) => {
+            document.getElementById('siteColorHex').textContent = e.target.value;
+        });
+
+        function saveNewService() {
+            const title = document.getElementById('siteTitle').value.trim();
+            let url = document.getElementById('siteUrl').value.trim();
+            const color = document.getElementById('siteColor').value;
+
+            if (!title || !url) {
+                alert('Пожалуйста, заполните название и ссылку.');
+                return;
+            }
+
+            if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                url = 'https://' + url;
+            }
+
+            const uniqueId = 'id_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+            const newLink = { id: uniqueId, title: title, url: url, icon: selectedIcon, color: color };
+            
+            currentServices.push(newLink);
+            localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
+            renderCards();
+            closeAddModal();
+
+            sendToGoogleScript({
+                action: 'add',
+                id: uniqueId,
+                title: title,
+                url: url,
+                icon: selectedIcon,
+                color: color,
+                t: Date.now()
+            });
+        }
+
+        document.getElementById('modalOverlay').addEventListener('click', (e) => {
+            if (e.target.id === 'modalOverlay') closeAddModal();
+        });
+        document.getElementById('pinModalOverlay').addEventListener('click', (e) => {
+            if (e.target.id === 'pinModalOverlay') closePinModal();
+        });
+
         // Обновление 24-часового времени и даты
         function updateClock() {
             const now = new Date();
@@ -559,6 +961,7 @@
         // Восстановление сохраненного режима при загрузке страницы
         const savedLayout = localStorage.getItem('homepage_layout_second') || 'grid';
         applyLayout(savedLayout);
+        fetchServices();
     </script>
 </body>
 </html>
