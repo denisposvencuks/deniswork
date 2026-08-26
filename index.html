@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Моя Стартовая Страница</title>
-    <!-- Официальные Google Fonts: Exo 2 и иконки Material Symbols -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300..800;1,300..800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
@@ -180,10 +179,6 @@
             color: #ffffff;
         }
 
-        .ai-toggle-btn.active:hover {
-            opacity: 0.9;
-        }
-
         .icon-btn {
             background-color: rgba(255, 255, 255, 0.94);
             border: none;
@@ -206,6 +201,17 @@
             box-shadow: 0 6px 16px rgba(0,0,0,0.18);
             transform: translateY(-2px);
             color: #1a73e8;
+        }
+
+        .icon-btn.active-mode {
+            background: #1a73e8;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(26, 115, 232, 0.4);
+        }
+
+        .icon-btn.active-mode:hover {
+            background: #1557b0;
+            color: #ffffff;
         }
 
         .icon-btn .material-symbols-outlined {
@@ -310,31 +316,59 @@
             pointer-events: none;
         }
 
-        .delete-card-btn {
+        /* Кнопка добавления в сетке */
+        .add-card-btn {
+            border-left: 3px dashed #1a73e8;
+            background: rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+        }
+        .add-card-btn:hover {
+            border-left-style: solid;
+            background: #ffffff;
+        }
+
+        /* Кнопки управления на карточке */
+        .card-actions-bar {
             position: absolute;
             top: 2px;
             right: 2px;
-            background: none;
-            border: none;
-            color: #9aa0a6;
-            cursor: pointer;
-            padding: 2px;
             display: none;
-            border-radius: 50%;
+            gap: 2px;
+            z-index: 5;
         }
 
-        .delete-card-btn .material-symbols-outlined {
-            font-size: 16px;
+        body.edit-mode .card-actions-bar {
+            display: flex;
+        }
+
+        .action-mini-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            color: #5f6368;
+            cursor: pointer;
+            padding: 3px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+            transition: all 0.2s;
+        }
+
+        .action-mini-btn .material-symbols-outlined {
+            font-size: 14px;
             margin: 0;
             color: inherit;
         }
 
-        .service-card:hover .delete-card-btn {
-            display: flex;
+        .action-mini-btn.edit:hover {
+            color: #1a73e8;
+            background: #e8f0fe;
         }
 
-        .delete-card-btn:hover {
-            color: #d93025 !important;
+        .action-mini-btn.delete:hover {
+            color: #d93025;
+            background: #fce8e6;
         }
 
         .cards-container.list-mode {
@@ -359,10 +393,10 @@
 
         .cards-container.list-mode .service-title {
             font-size: 13.5px;
-            max-width: 85%;
+            max-width: 75%;
         }
 
-        .cards-container.list-mode .delete-card-btn {
+        .cards-container.list-mode .card-actions-bar {
             top: 50%;
             right: 8px;
             transform: translateY(-50%);
@@ -593,8 +627,9 @@
             </form>
         </div>
 
-        <button type="button" class="icon-btn" title="Добавить сервис" onclick="requestPinForAdd()">
-            <span class="material-symbols-outlined">add</span>
+        <!-- Кнопка активации режима редактирования -->
+        <button type="button" id="editModeToggleBtn" class="icon-btn" title="Режим редактирования" onclick="handleEditModeClick()">
+            <span id="editModeIcon" class="material-symbols-outlined">tune</span>
         </button>
 
         <button type="button" id="layoutToggleBtn" class="icon-btn" title="Переключить вид: Сетка / Список" onclick="toggleLayoutMode()">
@@ -604,6 +639,7 @@
 
     <div id="cardsContainer" class="cards-container"></div>
 
+    <!-- Модальное окно PIN -->
     <div id="pinModalOverlay" class="modal-overlay">
         <div class="modal-content" style="max-width: 320px; text-align: center;">
             <div class="modal-title" style="justify-content: center;">
@@ -620,11 +656,12 @@
         </div>
     </div>
 
+    <!-- Модальное окно Добавления / Редактирования -->
     <div id="modalOverlay" class="modal-overlay">
         <div class="modal-content">
-            <div class="modal-title">
-                <span class="material-symbols-outlined">add_link</span>
-                Добавить сервис
+            <div class="modal-title" id="modalHeaderTitle">
+                <span class="material-symbols-outlined" id="modalHeaderIcon">add_link</span>
+                <span id="modalHeaderText">Добавить сервис</span>
             </div>
             
             <div class="form-group">
@@ -651,15 +688,14 @@
             </div>
 
             <div class="modal-actions">
-                <button type="button" class="modal-btn cancel" onclick="closeAddModal()">Отмена</button>
-                <button type="button" class="modal-btn save" onclick="saveNewService()">Сохранить</button>
+                <button type="button" class="modal-btn cancel" onclick="closeServiceModal()">Отмена</button>
+                <button type="button" class="modal-btn save" onclick="saveServiceModal()">Сохранить</button>
             </div>
         </div>
     </div>
 
     <script>
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyCc1rxhh58e4JfSPlx9nAFbjALnNG0vHzD9Ckbc0i2wD0riWYzHrZNSHYPRdEJ-BgviQ/exec';
-
         const ACCESS_PIN = '1234';
 
         const AVAILABLE_ICONS = [
@@ -683,9 +719,10 @@
             'domain', 'apartment', 'location_city', 'agriculture', 'factory', 'warehouse'
         ];
 
+        let isEditMode = false;
         let selectedIcon = 'link';
         let currentServices = [];
-        let pendingAction = null;
+        let editingIndex = null;
         let draggedIndex = null;
         let isDragging = false;
 
@@ -726,24 +763,26 @@
             const container = document.getElementById('cardsContainer');
             container.innerHTML = '';
 
+            // 1. Карточки сервисов
             currentServices.forEach((item, index) => {
                 const card = document.createElement('a');
                 card.href = item.url;
                 card.target = '_blank';
                 card.id = `card-${index}`;
                 card.className = 'service-card';
-                card.setAttribute('draggable', 'true');
+                card.setAttribute('draggable', isEditMode ? 'true' : 'false');
                 card.style.setProperty('--brand-color', item.color || '#1a73e8');
 
-                // Предотвращаем открытие ссылки при случайном клике во время перетаскивания
+                // Предотвращение перехода по ссылке в режиме редактирования или перетаскивания
                 card.addEventListener('click', (e) => {
-                    if (isDragging) {
+                    if (isDragging || isEditMode) {
                         e.preventDefault();
                     }
                 });
 
-                // Обработчики Drag and Drop
+                // Drag and Drop события
                 card.addEventListener('dragstart', (e) => {
+                    if (!isEditMode) return;
                     draggedIndex = index;
                     isDragging = true;
                     card.classList.add('dragging');
@@ -758,6 +797,7 @@
                 });
 
                 card.addEventListener('dragover', (e) => {
+                    if (!isEditMode) return;
                     e.preventDefault();
                     e.dataTransfer.dropEffect = 'move';
                     if (draggedIndex !== index) {
@@ -770,6 +810,7 @@
                 });
 
                 card.addEventListener('drop', (e) => {
+                    if (!isEditMode) return;
                     e.preventDefault();
                     card.classList.remove('drag-over');
                     
@@ -780,7 +821,6 @@
                         localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
                         renderCards();
 
-                        // Сохранение нового порядка в Google Таблицу
                         sendToGoogleScript({
                             action: 'reorder',
                             data: JSON.stringify(currentServices),
@@ -790,26 +830,47 @@
                 });
 
                 card.innerHTML = `
+                    <div class="card-actions-bar">
+                        <button type="button" class="action-mini-btn edit" title="Редактировать" onclick="openEditServiceModal(event, ${index})">
+                            <span class="material-symbols-outlined">edit</span>
+                        </button>
+                        <button type="button" class="action-mini-btn delete" title="Удалить" onclick="deleteService(event, ${index})">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                    </div>
                     <span class="material-symbols-outlined">${item.icon || 'link'}</span>
                     <span class="service-title">${item.title}</span>
-                    <button type="button" class="delete-card-btn" title="Удалить" onclick="requestPinForDelete(event, ${index})">
-                        <span class="material-symbols-outlined">close</span>
-                    </button>
                 `;
                 container.appendChild(card);
             });
+
+            // 2. Добавление карточки "+ Добавить" при активном режиме редактирования
+            if (isEditMode) {
+                const addCard = document.createElement('div');
+                addCard.className = 'service-card add-card-btn';
+                addCard.style.setProperty('--brand-color', '#1a73e8');
+                addCard.onclick = openAddServiceModal;
+                addCard.innerHTML = `
+                    <span class="material-symbols-outlined">add_circle</span>
+                    <span class="service-title">Добавить</span>
+                `;
+                container.appendChild(addCard);
+            }
         }
 
-        function requestPinForAdd() {
-            pendingAction = 'add';
-            openPinModal();
-        }
-
-        function requestPinForDelete(event, index) {
-            event.preventDefault();
-            event.stopPropagation();
-            pendingAction = { type: 'delete', index: index };
-            openPinModal();
+        // Обработка клика по кнопке режима редактирования
+        function handleEditModeClick() {
+            if (isEditMode) {
+                // Если режим активен — просто выключаем его
+                isEditMode = false;
+                document.body.classList.remove('edit-mode');
+                document.getElementById('editModeToggleBtn').classList.remove('active-mode');
+                document.getElementById('editModeIcon').textContent = 'tune';
+                renderCards();
+            } else {
+                // Если не активен — запрашиваем PIN
+                openPinModal();
+            }
         }
 
         function openPinModal() {
@@ -820,20 +881,17 @@
 
         function closePinModal() {
             document.getElementById('pinModalOverlay').classList.remove('active');
-            pendingAction = null;
         }
 
         function verifyPin() {
             const enteredPin = document.getElementById('pinInput').value;
             if (enteredPin === ACCESS_PIN) {
-                const action = pendingAction;
                 closePinModal();
-                
-                if (action === 'add') {
-                    openAddModal();
-                } else if (action && action.type === 'delete') {
-                    executeDelete(action.index);
-                }
+                isEditMode = true;
+                document.body.classList.add('edit-mode');
+                document.getElementById('editModeToggleBtn').classList.add('active-mode');
+                document.getElementById('editModeIcon').textContent = 'check';
+                renderCards();
             } else {
                 alert('Неверный код доступа!');
                 document.getElementById('pinInput').value = '';
@@ -845,7 +903,11 @@
             if (e.key === 'Enter') verifyPin();
         });
 
-        function executeDelete(index) {
+        // Удаление карточки
+        function deleteService(event, index) {
+            event.preventDefault();
+            event.stopPropagation();
+
             const cardElement = document.getElementById(`card-${index}`);
             if (cardElement) {
                 cardElement.classList.add('removing');
@@ -867,6 +929,7 @@
             });
         }
 
+        // Модальное окно (Добавление / Редактирование)
         function initIconsGrid() {
             const grid = document.getElementById('iconsGrid');
             grid.innerHTML = '';
@@ -883,7 +946,10 @@
             });
         }
 
-        function openAddModal() {
+        function openAddServiceModal() {
+            editingIndex = null;
+            document.getElementById('modalHeaderText').textContent = 'Добавить сервис';
+            document.getElementById('modalHeaderIcon').textContent = 'add_link';
             document.getElementById('siteTitle').value = '';
             document.getElementById('siteUrl').value = '';
             document.getElementById('siteColor').value = '#1a73e8';
@@ -894,15 +960,34 @@
             document.getElementById('siteTitle').focus();
         }
 
-        function closeAddModal() {
+        function openEditServiceModal(event, index) {
+            event.preventDefault();
+            event.stopPropagation();
+            editingIndex = index;
+            const item = currentServices[index];
+
+            document.getElementById('modalHeaderText').textContent = 'Редактировать сервис';
+            document.getElementById('modalHeaderIcon').textContent = 'edit';
+            document.getElementById('siteTitle').value = item.title;
+            document.getElementById('siteUrl').value = item.url;
+            document.getElementById('siteColor').value = item.color || '#1a73e8';
+            document.getElementById('siteColorHex').textContent = item.color || '#1a73e8';
+            selectedIcon = item.icon || 'link';
+            initIconsGrid();
+            document.getElementById('modalOverlay').classList.add('active');
+            document.getElementById('siteTitle').focus();
+        }
+
+        function closeServiceModal() {
             document.getElementById('modalOverlay').classList.remove('active');
+            editingIndex = null;
         }
 
         document.getElementById('siteColor').addEventListener('input', (e) => {
             document.getElementById('siteColorHex').textContent = e.target.value;
         });
 
-        function saveNewService() {
+        function saveServiceModal() {
             const title = document.getElementById('siteTitle').value.trim();
             let url = document.getElementById('siteUrl').value.trim();
             const color = document.getElementById('siteColor').value;
@@ -916,27 +1001,51 @@
                 url = 'https://' + url;
             }
 
-            const uniqueId = 'id_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-            const newLink = { id: uniqueId, title: title, url: url, icon: selectedIcon, color: color };
-            
-            currentServices.push(newLink);
-            localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
-            renderCards();
-            closeAddModal();
+            if (editingIndex !== null) {
+                // Режим обновления
+                const target = currentServices[editingIndex];
+                target.title = title;
+                target.url = url;
+                target.color = color;
+                target.icon = selectedIcon;
 
-            sendToGoogleScript({
-                action: 'add',
-                id: uniqueId,
-                title: title,
-                url: url,
-                icon: selectedIcon,
-                color: color,
-                t: Date.now()
-            });
+                localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
+                renderCards();
+                closeServiceModal();
+
+                sendToGoogleScript({
+                    action: 'edit',
+                    id: target.id || '',
+                    title: title,
+                    url: url,
+                    icon: selectedIcon,
+                    color: color,
+                    t: Date.now()
+                });
+            } else {
+                // Режим добавления
+                const uniqueId = 'id_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+                const newLink = { id: uniqueId, title: title, url: url, icon: selectedIcon, color: color };
+                
+                currentServices.push(newLink);
+                localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
+                renderCards();
+                closeServiceModal();
+
+                sendToGoogleScript({
+                    action: 'add',
+                    id: uniqueId,
+                    title: title,
+                    url: url,
+                    icon: selectedIcon,
+                    color: color,
+                    t: Date.now()
+                });
+            }
         }
 
         document.getElementById('modalOverlay').addEventListener('click', (e) => {
-            if (e.target.id === 'modalOverlay') closeAddModal();
+            if (e.target.id === 'modalOverlay') closeServiceModal();
         });
         document.getElementById('pinModalOverlay').addEventListener('click', (e) => {
             if (e.target.id === 'pinModalOverlay') closePinModal();
