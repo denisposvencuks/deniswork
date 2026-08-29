@@ -3,12 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Моя Стартовая Страница</title>
+    <title>Sākumlapa / Стартовая</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300..800;1,300..800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
     
     <style>
+        :root {
+            --bg-blur: 10px;
+            --bg-overlay-opacity: 0;
+            --card-bg: rgba(255, 255, 255, 0.94);
+            --card-text: #3c4043;
+            --container-bg: #ffffff;
+            --modal-bg: #ffffff;
+            --input-bg: #ffffff;
+            --text-main: #202124;
+            --text-sub: #5f6368;
+            --border-color: #dadce0;
+            --icon-grid-bg: #f8f9fa;
+            --icon-opt-bg: #ffffff;
+            --icon-opt-hover: #e8f0fe;
+        }
+
+        body.dark-theme {
+            --card-bg: rgba(32, 33, 36, 0.90);
+            --card-text: #e8eaed;
+            --container-bg: #292a2d;
+            --modal-bg: #292a2d;
+            --input-bg: #35373a;
+            --text-main: #f1f3f4;
+            --text-sub: #9aa0a6;
+            --border-color: #5f6368;
+            --icon-grid-bg: #202124;
+            --icon-opt-bg: #35373a;
+            --icon-opt-hover: #484a4d;
+            --bg-overlay-opacity: 0;
+        }
+
         * {
             font-family: 'Exo 2', sans-serif;
             box-sizing: border-box;
@@ -17,7 +48,7 @@
         body {
             min-height: 100vh;
             margin: 0;
-            padding: 30px 12px 60px 12px;
+            padding: 24px 16px 60px 16px;
             display: flex;
             flex-direction: column;
             align-items: center;    
@@ -26,102 +57,111 @@
             overflow-x: hidden; 
         }
 
-        body::before {
-            content: "";
+        #bgLayer {
             position: fixed;
             top: -30px; left: -30px; right: -30px; bottom: -30px;
             background-image: url('Gemini_Generated_Image_.jpg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            filter: blur(10px); 
+            filter: blur(var(--bg-blur)); 
             z-index: -2;
             transform: translate3d(0, 0, 0);
+            transition: filter 0.3s ease, background-image 0.4s ease;
         }
 
-        body::after {
-            content: "";
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-color: rgba(0, 0, 0, 0.25); 
-            background-image: linear-gradient(to top, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.05)); 
-            z-index: -1;
-            pointer-events: none; 
-            transform: translate3d(0, 0, 0);
-        }
-
-        .clock-container {
+        /* БЛОК ЧАСОВ И ПОГОДЫ */
+        .header-widget-wrap {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            margin-top: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
             z-index: 1;
             user-select: none;
         }
 
         .clock-time {
-            font-size: 76px;
+            font-size: 110px;
             font-weight: 600;
             color: #ffffff;
-            letter-spacing: 2px;
-            line-height: 1;
+            letter-spacing: 3px;
+            line-height: 0.95;
             font-variant-numeric: tabular-nums;
-            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
         }
 
-        .clock-date {
-            font-size: 18px;
-            font-weight: 400;
-            color: #f1f3f4;
-            margin-top: 8px;
-            text-transform: capitalize;
-            letter-spacing: 0.5px;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-        }
-
-        .search-wrapper {
+        .header-sub-row {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            width: 100%;
-            max-width: 760px;
-            margin-bottom: 24px;
-            z-index: 1;
+            gap: 12px;
+            margin-top: 10px;
         }
 
+        .clock-date {
+            font-size: 16px;
+            font-weight: 500;
+            color: #f1f3f4;
+            text-transform: capitalize;
+            letter-spacing: 0.5px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .weather-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(10px);
+            padding: 2px 10px 2px 8px;
+            border-radius: 20px;
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .weather-pill:hover {
+            background: rgba(255, 255, 255, 0.32);
+            transform: translateY(-1px);
+        }
+        .weather-pill .material-symbols-outlined {
+            font-size: 18px !important;
+            margin: 0 !important;
+            color: #ffeb3b !important;
+        }
+
+        /* ПОИСКОВАЯ ПАНЕЛЬ */
         .search-container {
-            flex: 1;
-            min-width: 0;
-            max-width: 640px;
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 12px;
+            z-index: 1;
         }
 
         .search-box {
             display: flex;
             align-items: center;
-            background-color: rgba(255, 255, 255, 0.94);
+            background-color: var(--card-bg);
             border-radius: 28px;
-            padding: 4px 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            padding: 4px 8px 4px 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.14);
             transition: all 0.3s cubic-bezier(.25,.8,.25,1);
             border: 2px solid transparent;
+            backdrop-filter: blur(12px);
         }
 
         .search-box:focus-within {
-            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-            background-color: #ffffff;
+            box-shadow: 0 8px 26px rgba(0,0,0,0.22);
+            background-color: var(--container-bg);
             border-color: #1a73e8;
             transform: translateY(-2px);
         }
 
         .search-box.ai-mode {
-            border-color: #8e24aa;
-        }
-
-        .search-box.ai-mode:focus-within {
-            box-shadow: 0 8px 24px rgba(142, 36, 170, 0.25);
             border-color: #8e24aa;
         }
 
@@ -132,183 +172,351 @@
             outline: none;
             background: transparent;
             font-size: 15px;
-            color: #202124;
-            padding: 8px 8px;
+            color: var(--text-main);
+            padding: 8px 10px;
             font-weight: 500;
         }
 
-        .search-btn, .ai-toggle-btn {
+        .search-actions-group {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .search-inner-btn {
             background: none;
             border: none;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 6px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
             transition: all 0.2s ease;
-            color: #5f6368;
+            color: var(--text-sub);
             flex-shrink: 0;
         }
 
-        .search-btn:hover {
-            background-color: rgba(0, 0, 0, 0.06);
+        .search-inner-btn:hover {
+            background-color: rgba(0, 0, 0, 0.07);
             color: #1a73e8;
         }
 
-        .ai-toggle-btn {
-            margin-right: 2px;
-            position: relative;
-        }
-
-        .ai-toggle-btn:hover {
-            background-color: rgba(142, 36, 170, 0.08);
+        .search-inner-btn.ai-btn:hover {
             color: #8e24aa;
+            background-color: rgba(142, 36, 170, 0.1);
         }
 
-        .ai-toggle-btn:hover .material-symbols-outlined {
-            color: #8e24aa;
-        }
-
-        .ai-toggle-btn.active {
+        .search-inner-btn.ai-btn.active {
             background: linear-gradient(135deg, #8e24aa, #1a73e8);
             box-shadow: 0 2px 6px rgba(142, 36, 170, 0.4);
         }
-
-        .ai-toggle-btn.active .material-symbols-outlined {
+        .search-inner-btn.ai-btn.active .material-symbols-outlined {
             color: #ffffff;
         }
 
-        .icon-btn {
-            background-color: rgba(255, 255, 255, 0.94);
-            border: none;
-            outline: none;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-            color: #5f6368;
-            transition: all 0.25s cubic-bezier(.25,.8,.25,1);
-            flex-shrink: 0;
-        }
-
-        .icon-btn:hover {
-            background-color: #ffffff;
-            box-shadow: 0 6px 16px rgba(0,0,0,0.18);
-            transform: translateY(-2px);
-            color: #1a73e8;
-        }
-
-        .icon-btn.active-mode {
+        .search-inner-btn.active-mode {
             background: #1a73e8;
             color: #ffffff;
-            box-shadow: 0 4px 14px rgba(26, 115, 232, 0.4);
         }
-
-        .icon-btn.active-mode:hover {
-            background: #1557b0;
+        .search-inner-btn.active-mode .material-symbols-outlined {
             color: #ffffff;
         }
 
-        .icon-btn .material-symbols-outlined {
-            font-size: 22px;
+        .search-inner-btn .material-symbols-outlined {
+            font-size: 20px;
             margin: 0;
             color: inherit;
         }
 
+        .search-divider {
+            width: 1px;
+            height: 20px;
+            background: var(--border-color);
+            margin: 0 4px;
+        }
+
+        /* ВИДЖЕТ КАЛЕНДАРЯ */
+        .calendar-strip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            max-width: 800px;
+            width: 100%;
+            margin-bottom: 14px;
+            padding: 8px 18px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            color: var(--text-main);
+            font-size: 13px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            z-index: 1;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            height: auto;
+            min-height: 38px;
+        }
+        .calendar-strip:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+            background-color: var(--container-bg);
+        }
+        .calendar-strip .material-symbols-outlined {
+            font-size: 18px;
+            margin: 0;
+            color: #1a73e8;
+            flex-shrink: 0;
+            align-self: center;
+        }
+        .cal-event-text {
+            font-weight: 500;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: break-word;
+            display: inline-block;
+            line-height: 1.35;
+            text-align: center;
+        }
+        .cal-badge {
+            font-size: 11px;
+            background: rgba(26, 115, 232, 0.15);
+            color: #1a73e8;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            white-space: nowrap;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 4px;
+            margin-bottom: 2px;
+        }
+
+        /* ВКЛАДКИ КАТЕГОРИЙ */
+        .categories-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 18px;
+            z-index: 1;
+        }
+
+        .categories-nav {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 4px;
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 24px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+            user-select: none;
+            flex-wrap: wrap;
+        }
+
+        .category-tab-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            border-radius: 18px;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .category-tab-wrapper.dragging {
+            opacity: 0.35;
+            transform: scale(0.92);
+        }
+
+        .category-tab-wrapper.drag-over {
+            outline: 2px dashed #1a73e8;
+            border-radius: 18px;
+        }
+
+        .category-tab {
+            padding: 6px 16px;
+            border-radius: 18px;
+            border: none;
+            background: transparent;
+            color: var(--text-sub);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.22s cubic-bezier(.25,.8,.25,1);
+            text-shadow: none;
+            box-shadow: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        body.edit-mode .category-tab-wrapper:not(.all-tab-wrap) {
+            cursor: grab;
+        }
+        body.edit-mode .category-tab-wrapper:not(.all-tab-wrap):active {
+            cursor: grabbing;
+        }
+
+        body.edit-mode .category-tab:not(.all-tab) {
+            padding-right: 6px;
+        }
+
+        .category-tab:hover {
+            color: var(--text-main);
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        body.dark-theme .category-tab:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .category-tab.active {
+            background: #1a73e8;
+            color: #ffffff !important;
+            box-shadow: 0 2px 8px rgba(26, 115, 232, 0.35);
+        }
+
+        body.dark-theme .category-tab.active {
+            background: #1a73e8;
+            color: #ffffff !important;
+            box-shadow: 0 2px 10px rgba(26, 115, 232, 0.45);
+        }
+
+        /* Кнопки управления категорией */
+        .cat-actions {
+            display: none;
+            align-items: center;
+            gap: 2px;
+            margin-left: 4px;
+        }
+        body.edit-mode .cat-actions {
+            display: inline-flex;
+        }
+
+        .cat-mini-btn {
+            background: rgba(255, 255, 255, 0.6);
+            border: none;
+            color: #5f6368;
+            cursor: pointer;
+            padding: 2px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            transition: all 0.2s;
+        }
+        .category-tab.active .cat-mini-btn {
+            background: rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+        }
+        .cat-mini-btn:hover {
+            transform: scale(1.15);
+        }
+        .cat-mini-btn.edit:hover {
+            color: #1a73e8;
+            background: #ffffff;
+        }
+        .cat-mini-btn.delete:hover {
+            color: #d93025;
+            background: #ffffff;
+        }
+        .cat-mini-btn .material-symbols-outlined {
+            font-size: 12px !important;
+            margin: 0 !important;
+            color: inherit;
+        }
+
+        /* Кнопка + для добавления категории */
+        .category-add-tab-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(26, 115, 232, 0.15);
+            color: #1a73e8;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-left: 4px;
+            transition: all 0.2s;
+        }
+        body.edit-mode .category-add-tab-btn {
+            display: flex;
+        }
+        .category-add-tab-btn:hover {
+            background: #1a73e8;
+            color: #ffffff;
+            transform: scale(1.08);
+        }
+        .category-add-tab-btn .material-symbols-outlined {
+            font-size: 18px;
+            margin: 0;
+            color: inherit;
+        }
+
+        /* СЕТКА КАРТОЧЕК */
         .cards-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(95px, 105px));
-            justify-content: center; 
-            gap: 10px; 
-            max-width: 900px;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 12px; 
+            max-width: 800px;
             width: 100%;
             z-index: 1; 
-            padding: 6px 0;
+            padding: 2px 0;
             transition: max-width 0.25s ease;
         }
 
         .service-card {
-            background-color: rgba(255, 255, 255, 0.94);
-            border-radius: 10px;
-            padding: 8px 4px;
+            background-color: var(--card-bg);
+            border-radius: 14px;
+            padding: 10px 4px;
             text-decoration: none;
-            color: #3c4043;
+            color: var(--card-text);
             box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-            transition: transform 0.25s cubic-bezier(.25,.8,.25,1), box-shadow 0.25s cubic-bezier(.25,.8,.25,1), background-color 0.25s ease, opacity 0.2s ease, border-color 0.2s ease;
-            
+            transition: transform 0.25s cubic-bezier(.25,.8,.25,1), box-shadow 0.25s cubic-bezier(.25,.8,.25,1), background-color 0.25s ease, opacity 0.2s ease;
             display: flex;
             flex-direction: column; 
             align-items: center;    
             justify-content: center; 
-            
             width: 100%;
-            height: 84px;
+            height: 86px;
             position: relative;
-            
-            border-left: 3px solid var(--brand-color, #1a73e8);
+            border-left: 3.5px solid var(--brand-color, #1a73e8);
             text-align: center;
             cursor: grab;
             user-select: none;
         }
 
-        .service-card:active {
-            cursor: grabbing;
-        }
-
-        .service-card.dragging {
-            opacity: 0.35;
-            transform: scale(0.92);
-        }
-
-        .service-card.drag-over {
-            border: 2px dashed #1a73e8 !important;
-            box-shadow: 0 0 10px rgba(26, 115, 232, 0.35);
-        }
-
-        .service-card.removing {
-            transform: scale(0.7) !important;
-            opacity: 0 !important;
-        }
+        .service-card:active { cursor: grabbing; }
+        .service-card.dragging { opacity: 0.35; transform: scale(0.92); }
+        .service-card.drag-over { border: 2px dashed #1a73e8 !important; }
 
         .service-card:hover {
-            box-shadow: 0 8px 16px rgba(0,0,0,0.14), 0 3px 6px var(--brand-color);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.14), 0 3px 6px var(--brand-color);
             transform: translateY(-3px);
-            background-color: #ffffff;
-        }
-
-        .service-card:hover .service-title {
-            color: var(--brand-color, #1a73e8);
+            background-color: var(--container-bg);
         }
 
         .material-symbols-outlined {
             font-family: 'Material Symbols Outlined' !important;
             font-size: 26px;
-            margin-right: 0; 
             margin-bottom: 5px;
-            color: var(--brand-color, #5f6368);
-            transition: transform 0.25s ease, color 0.2s ease;
+            color: var(--brand-color, var(--text-sub));
+            transition: transform 0.25s ease;
             pointer-events: none;
-        }
-
-        .search-box .material-symbols-outlined {
-            font-size: 22px;
-            margin-bottom: 0;
-        }
-
-        .service-card:hover .material-symbols-outlined {
-            transform: scale(1.1);
         }
 
         .service-title {
             font-size: 11.5px;
             font-weight: 500;
             line-height: 1.15; 
-            transition: color 0.25s ease;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -316,18 +524,6 @@
             pointer-events: none;
         }
 
-        /* Кнопка добавления в сетке */
-        .add-card-btn {
-            border-left: 3px dashed #1a73e8;
-            background: rgba(255, 255, 255, 0.8);
-            cursor: pointer;
-        }
-        .add-card-btn:hover {
-            border-left-style: solid;
-            background: #ffffff;
-        }
-
-        /* Кнопки управления на карточке */
         .card-actions-bar {
             position: absolute;
             top: 2px;
@@ -336,10 +532,7 @@
             gap: 2px;
             z-index: 5;
         }
-
-        body.edit-mode .card-actions-bar {
-            display: flex;
-        }
+        body.edit-mode .card-actions-bar { display: flex; }
 
         .action-mini-btn {
             background: rgba(255, 255, 255, 0.9);
@@ -352,31 +545,21 @@
             align-items: center;
             justify-content: center;
             box-shadow: 0 1px 4px rgba(0,0,0,0.15);
-            transition: all 0.2s;
         }
+        .action-mini-btn .material-symbols-outlined { font-size: 14px; margin: 0; color: inherit; }
+        .action-mini-btn.edit:hover { color: #1a73e8; background: #e8f0fe; }
+        .action-mini-btn.delete:hover { color: #d93025; background: #fce8e6; }
 
-        .action-mini-btn .material-symbols-outlined {
-            font-size: 14px;
-            margin: 0;
-            color: inherit;
-        }
-
-        .action-mini-btn.edit:hover {
-            color: #1a73e8;
-            background: #e8f0fe;
-        }
-
-        .action-mini-btn.delete:hover {
-            color: #d93025;
-            background: #fce8e6;
+        .add-card-btn {
+            border-left: 3.5px dashed #1a73e8;
+            background: var(--card-bg);
+            cursor: pointer;
         }
 
         .cards-container.list-mode {
             grid-template-columns: repeat(2, 1fr);
-            max-width: 740px;
             gap: 10px 14px;
         }
-
         .cards-container.list-mode .service-card {
             flex-direction: row;
             justify-content: flex-start;
@@ -384,279 +567,289 @@
             padding: 0 16px;
             text-align: left;
         }
+        .cards-container.list-mode .material-symbols-outlined { margin-bottom: 0; margin-right: 12px; font-size: 22px; }
+        .cards-container.list-mode .service-title { font-size: 13.5px; max-width: 75%; }
+        .cards-container.list-mode .card-actions-bar { top: 50%; right: 8px; transform: translateY(-50%); }
 
-        .cards-container.list-mode .material-symbols-outlined {
-            margin-bottom: 0;
-            margin-right: 12px;
-            font-size: 22px;
-        }
-
-        .cards-container.list-mode .service-title {
-            font-size: 13.5px;
-            max-width: 75%;
-        }
-
-        .cards-container.list-mode .card-actions-bar {
-            top: 50%;
-            right: 8px;
-            transform: translateY(-50%);
-        }
-
+        /* МОДАЛЬНЫЕ ОКНА */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(0, 0, 0, 0.45);
-            backdrop-filter: blur(6px);
+            background-color: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(8px);
             display: none;
             align-items: center;
             justify-content: center;
             z-index: 100;
             padding: 16px;
         }
-
-        .modal-overlay.active {
-            display: flex;
-        }
+        .modal-overlay.active { display: flex; }
 
         .modal-content {
-            background-color: #ffffff;
+            background-color: var(--modal-bg);
+            color: var(--text-main);
             border-radius: 20px;
             padding: 24px;
             width: 100%;
             max-width: 480px;
-            box-shadow: 0 12px 36px rgba(0,0,0,0.25);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+            border: 1px solid var(--border-color);
         }
 
         .modal-title {
             margin: 0 0 16px 0;
             font-size: 18px;
             font-weight: 600;
-            color: #202124;
             display: flex;
             align-items: center;
             gap: 8px;
         }
+        .modal-title .material-symbols-outlined { color: #1a73e8; margin: 0; font-size: 22px; }
 
-        .modal-title .material-symbols-outlined {
-            color: #1a73e8;
-            margin: 0;
-            font-size: 22px;
-        }
-
-        .form-group {
-            margin-bottom: 14px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: #5f6368;
-        }
-
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-sub); }
+        
         .form-control {
             width: 100%;
             padding: 10px 14px;
             border-radius: 10px;
-            border: 1.5px solid #dadce0;
+            border: 1.5px solid var(--border-color);
+            background-color: var(--input-bg);
+            color: var(--text-main);
             font-size: 14px;
             outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: #1a73e8;
+        }
+
+        select.form-control {
+            cursor: pointer;
+            color-scheme: light dark;
+        }
+        
+        body.dark-theme select.form-control {
+            background-color: #35373a;
+            color: #ffffff;
+        }
+
+        select.form-control option {
+            background-color: var(--modal-bg);
+            color: var(--text-main);
+            padding: 8px;
+        }
+
+        body.dark-theme select.form-control option {
+            background-color: #292a2d;
+            color: #ffffff;
         }
 
         .icons-picker-grid {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
             gap: 6px;
-            max-height: 180px;
+            max-height: 150px;
             overflow-y: auto;
             padding: 8px;
-            background: #f8f9fa;
-            border: 1.5px solid #dadce0;
+            background: var(--icon-grid-bg);
+            border: 1.5px solid var(--border-color);
             border-radius: 10px;
         }
-
         .icon-opt {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 38px;
-            border-radius: 8px;
-            cursor: pointer;
-            background: #ffffff;
-            border: 1px solid transparent;
+            display: flex; align-items: center; justify-content: center;
+            height: 38px; border-radius: 8px; cursor: pointer;
+            background: var(--icon-opt-bg); border: 1px solid transparent;
+            color: var(--text-main);
         }
+        .icon-opt:hover { border-color: #1a73e8; background: var(--icon-opt-hover); }
+        .icon-opt.selected { border-color: #1a73e8; background: #1a73e8; color: #ffffff; }
+        .icon-opt .material-symbols-outlined { font-size: 20px; margin: 0; color: inherit; }
 
-        .icon-opt:hover {
-            border-color: #1a73e8;
-            background: #e8f0fe;
-        }
-
-        .icon-opt.selected {
-            border-color: #1a73e8;
-            background: #1a73e8;
-            color: #ffffff;
-        }
-
-        .icon-opt .material-symbols-outlined {
-            font-size: 20px;
-            margin: 0;
-            color: inherit;
-        }
-
-        .color-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
+        .color-row { display: flex; align-items: center; gap: 10px; }
         .color-picker {
-            -webkit-appearance: none;
-            border: none;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            cursor: pointer;
-            background: none;
-            padding: 0;
+            -webkit-appearance: none; border: none; width: 36px; height: 36px;
+            border-radius: 50%; cursor: pointer; background: none; padding: 0;
         }
 
-        .color-picker::-webkit-color-swatch-wrapper { padding: 0; }
-        .color-picker::-webkit-color-swatch {
-            border: 1px solid #dadce0;
-            border-radius: 50%;
-        }
-
-        .modal-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-            margin-top: 20px;
-        }
-
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
         .modal-btn {
-            padding: 9px 18px;
-            border-radius: 8px;
-            font-size: 13.5px;
-            font-weight: 600;
-            cursor: pointer;
-            border: none;
+            padding: 9px 18px; border-radius: 8px; font-size: 13.5px;
+            font-weight: 600; cursor: pointer; border: none;
         }
-
-        .modal-btn.cancel { background-color: #f1f3f4; color: #3c4043; }
+        .modal-btn.cancel { background-color: var(--input-bg); color: var(--text-main); border: 1px solid var(--border-color); }
         .modal-btn.save { background-color: #1a73e8; color: #ffffff; }
 
-        @media (max-width: 480px) {
-            body {
-                padding: 20px 6px;
-            }
-            .clock-time {
-                font-size: 60px;
-            }
-            .clock-date {
-                font-size: 15px;
-            }
-            .search-wrapper {
-                gap: 6px;
-            }
-            .icon-btn {
-                width: 38px;
-                height: 38px;
-            }
-            .icon-btn .material-symbols-outlined {
-                font-size: 20px;
-            }
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        @media (max-width: 840px) {
             .cards-container {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 8px;
+                grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
             }
-            .service-card {
-                height: 80px;
-                padding: 6px 2px;
-            }
-            .material-symbols-outlined {
-                font-size: 24px;
-                margin-bottom: 4px;
-            }
-            .service-title {
-                font-size: 11px;
-            }
-            .cards-container.list-mode {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 8px;
-            }
-            .cards-container.list-mode .service-card {
-                height: 44px;
-                padding: 0 10px;
-            }
-            .cards-container.list-mode .material-symbols-outlined {
-                font-size: 20px;
-                margin-right: 8px;
-            }
-            .cards-container.list-mode .service-title {
-                font-size: 12px;
-            }
-            .icons-picker-grid {
-                grid-template-columns: repeat(5, 1fr);
-            }
+        }
+
+        @media (max-width: 600px) {
+            .clock-time { font-size: 76px; }
+            .header-sub-row { flex-direction: column; gap: 6px; }
+            .cards-container.list-mode { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <div class="clock-container">
+    <!-- 1. Часы и погода -->
+    <div class="header-widget-wrap">
         <div id="clockTime" class="clock-time">00:00</div>
-        <div id="clockDate" class="clock-date">Понедельник, 1 января</div>
-    </div>
-
-    <div class="search-wrapper">
-        <div class="search-container">
-            <form id="searchForm" class="search-box" action="https://www.google.com/search" method="GET" target="_blank">
-                <button type="button" id="aiToggleBtn" class="ai-toggle-btn" title="Переключить: Режим ИИ Google" onclick="toggleAIMode()">
-                    <span class="material-symbols-outlined">auto_awesome</span>
-                </button>
-                <input type="text" name="q" id="searchInput" class="search-input" placeholder="Поиск в Google..." autofocus autocomplete="off" required>
-                
-                <input type="hidden" name="udm" id="udmParam" value="50" disabled>
-                <input type="hidden" name="aep" id="aepParam" value="1" disabled>
-                <input type="hidden" name="ntc" id="ntcParam" value="1" disabled>
-
-                <button type="submit" class="search-btn" title="Искать">
-                    <span class="material-symbols-outlined">search</span>
-                </button>
-            </form>
+        <div class="header-sub-row">
+            <div id="clockDate" class="clock-date">Понедельник, 1 января</div>
+            <div id="weatherPill" class="weather-pill" onclick="fetchWeather(true)">
+                <span id="weatherIcon" class="material-symbols-outlined">wb_sunny</span>
+                <span id="weatherTemp">--°C</span>
+                <span id="weatherDesc" style="opacity: 0.85;">...</span>
+            </div>
         </div>
-
-        <!-- Кнопка активации режима редактирования -->
-        <button type="button" id="editModeToggleBtn" class="icon-btn" title="Режим редактирования" onclick="handleEditModeClick()">
-            <span id="editModeIcon" class="material-symbols-outlined">tune</span>
-        </button>
-
-        <button type="button" id="layoutToggleBtn" class="icon-btn" title="Переключить вид: Сетка / Список" onclick="toggleLayoutMode()">
-            <span id="layoutIcon" class="material-symbols-outlined">view_agenda</span>
-        </button>
     </div>
 
+    <!-- 2. Поисковая строка -->
+    <div class="search-container">
+        <form id="searchForm" class="search-box" action="https://www.google.com/search" method="GET" target="_blank">
+            <button type="button" id="aiToggleBtn" class="search-inner-btn ai-btn" onclick="toggleAIMode()">
+                <span class="material-symbols-outlined">auto_awesome</span>
+            </button>
+            
+            <input type="text" name="q" id="searchInput" class="search-input" autofocus autocomplete="off" required>
+            
+            <input type="hidden" name="udm" id="udmParam" value="50" disabled>
+            <input type="hidden" name="aep" id="aepParam" value="1" disabled>
+            <input type="hidden" name="ntc" id="ntcParam" value="1" disabled>
+
+            <button type="submit" class="search-inner-btn" id="searchSubmitBtn">
+                <span class="material-symbols-outlined">search</span>
+            </button>
+
+            <div class="search-divider"></div>
+
+            <div class="search-actions-group">
+                <button type="button" class="search-inner-btn" id="settingsBtn" onclick="openSettingsModal()">
+                    <span class="material-symbols-outlined">palette</span>
+                </button>
+                <button type="button" id="editModeToggleBtn" class="search-inner-btn" onclick="handleEditModeClick()">
+                    <span id="editModeIcon" class="material-symbols-outlined">tune</span>
+                </button>
+                <button type="button" id="layoutToggleBtn" class="search-inner-btn" onclick="toggleLayoutMode()">
+                    <span id="layoutIcon" class="material-symbols-outlined">view_agenda</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- 3. Календарь -->
+    <div id="calendarStrip" class="calendar-strip" onclick="fetchCalendarEvents(true)">
+        <span class="material-symbols-outlined">event</span>
+        <div id="calendarEventText" class="cal-event-text">...</div>
+    </div>
+
+    <!-- 4. Категории -->
+    <div class="categories-container">
+        <div class="categories-nav" id="categoriesNav"></div>
+    </div>
+
+    <!-- 5. Кубики -->
     <div id="cardsContainer" class="cards-container"></div>
+
+    <div id="bgLayer"></div>
 
     <!-- Модальное окно PIN -->
     <div id="pinModalOverlay" class="modal-overlay">
         <div class="modal-content" style="max-width: 320px; text-align: center;">
             <div class="modal-title" style="justify-content: center;">
                 <span class="material-symbols-outlined">lock</span>
-                Введите код доступа
+                <span id="pinModalTitle">Введите код доступа</span>
             </div>
             <div class="form-group">
-                <input type="password" id="pinInput" class="form-control" placeholder="ПИН-код" autocomplete="off" style="text-align: center; font-size: 18px; letter-spacing: 4px;">
+                <input type="password" id="pinInput" class="form-control" placeholder="****" autocomplete="off" style="text-align: center; font-size: 18px; letter-spacing: 4px;">
             </div>
             <div class="modal-actions" style="justify-content: center;">
-                <button type="button" class="modal-btn cancel" onclick="closePinModal()">Отмена</button>
-                <button type="button" class="modal-btn save" onclick="verifyPin()">Войти</button>
+                <button type="button" class="modal-btn cancel" id="pinCancelBtn" onclick="closePinModal()">Отмена</button>
+                <button type="button" class="modal-btn save" id="pinSubmitBtn" onclick="verifyPin()">Войти</button>
             </div>
         </div>
     </div>
 
-    <!-- Модальное окно Добавления / Редактирования -->
+    <!-- Модальное окно Добавления / Редактирования Категории -->
+    <div id="categoryModalOverlay" class="modal-overlay">
+        <div class="modal-content" style="max-width: 380px;">
+            <div class="modal-title">
+                <span class="material-symbols-outlined" id="catModalIcon">playlist_add</span>
+                <span id="catModalTitle">Категория</span>
+            </div>
+            <div class="form-group">
+                <label id="lblCatName">Название категории</label>
+                <input type="text" id="categoryNameInput" class="form-control" placeholder="Например: Учёба" autocomplete="off">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="modal-btn cancel" id="catCancelBtn" onclick="closeCategoryModal()">Отмена</button>
+                <button type="button" class="modal-btn save" id="catSaveBtn" onclick="saveCategoryModal()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно Настроек -->
+    <div id="settingsModalOverlay" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-title">
+                <span class="material-symbols-outlined">settings</span>
+                <span id="settingsModalTitle">Настройки страницы</span>
+            </div>
+
+            <!-- ВЫБОР ЯЗЫКА -->
+            <div class="setting-row">
+                <label id="lblLanguage">Язык интерфейса / Valoda</label>
+                <select id="langSelect" class="form-control" style="width: 160px;" onchange="changeLanguage(this.value)">
+                    <option value="ru">Русский</option>
+                    <option value="lv">Latviešu</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label id="lblCalSource">Источник Календаря Google</label>
+                <select id="calendarSelect" class="form-control">
+                    <option value="all">Все мои календари</option>
+                </select>
+            </div>
+            
+            <div class="setting-row">
+                <label id="lblTheme">Тема оформления</label>
+                <select id="themeSelect" class="form-control" style="width: 160px;" onchange="changeTheme(this.value)">
+                    <option value="light" id="optLight">Светлая</option>
+                    <option value="dark" id="optDark">Тёмная</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label id="lblBlur">Размытие фона (Blur): <span id="blurVal">10</span>px</label>
+                <input type="range" id="blurRange" min="0" max="30" value="10" style="width: 100%;" oninput="changeBlur(this.value)">
+            </div>
+
+            <div class="form-group">
+                <label id="lblBgUrl">URL фонового изображения</label>
+                <input type="url" id="bgUrlInput" class="form-control">
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="modal-btn cancel" id="settingsCloseBtn" onclick="closeSettingsModal()">Закрыть</button>
+                <button type="button" class="modal-btn save" id="settingsSaveBtn" onclick="saveSettings()">Применить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно Добавления / Редактирования ссылки -->
     <div id="modalOverlay" class="modal-overlay">
         <div class="modal-content">
             <div class="modal-title" id="modalHeaderTitle">
@@ -665,41 +858,179 @@
             </div>
             
             <div class="form-group">
-                <label for="siteTitle">Название</label>
-                <input type="text" id="siteTitle" class="form-control" placeholder="Например: GitHub" autocomplete="off">
+                <label for="siteTitle" id="lblSiteTitle">Название</label>
+                <input type="text" id="siteTitle" class="form-control" placeholder="GitHub" autocomplete="off">
             </div>
 
             <div class="form-group">
-                <label for="siteUrl">URL Ссылка</label>
+                <label for="siteUrl" id="lblSiteUrl">URL Ссылка</label>
                 <input type="url" id="siteUrl" class="form-control" placeholder="https://..." autocomplete="off">
             </div>
 
             <div class="form-group">
-                <label>Цвет бренда</label>
+                <label for="siteCategory" id="lblSiteCategory">Категория</label>
+                <select id="siteCategory" class="form-control"></select>
+            </div>
+
+            <div class="form-group">
+                <label id="lblSiteColor">Цвет бренда</label>
                 <div class="color-row">
                     <input type="color" id="siteColor" class="color-picker" value="#1a73e8">
-                    <span id="siteColorHex" style="font-size: 13px; color: #5f6368; font-weight: 500;">#1a73e8</span>
+                    <span id="siteColorHex" style="font-size: 13px; color: var(--text-sub); font-weight: 500;">#1a73e8</span>
                 </div>
             </div>
 
             <div class="form-group">
-                <label>Выберите иконку</label>
+                <label id="lblSiteIcon">Выберите иконку</label>
                 <div id="iconsGrid" class="icons-picker-grid"></div>
             </div>
 
             <div class="modal-actions">
-                <button type="button" class="modal-btn cancel" onclick="closeServiceModal()">Отмена</button>
-                <button type="button" class="modal-btn save" onclick="saveServiceModal()">Сохранить</button>
+                <button type="button" class="modal-btn cancel" id="serviceCancelBtn" onclick="closeServiceModal()">Отмена</button>
+                <button type="button" class="modal-btn save" id="serviceSaveBtn" onclick="saveServiceModal()">Сохранить</button>
             </div>
         </div>
     </div>
 
     <script>
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyCc1rxhh58e4JfSPlx9nAFbjALnNG0vHzD9Ckbc0i2wD0riWYzHrZNSHYPRdEJ-BgviQ/exec';
-        const ACCESS_PIN = '1234';
+        const ACCESS_PIN = '2026';
+
+        let remoteCategories = JSON.parse(localStorage.getItem('homepage_remote_categories') || '["Личное", "Работа", "Документы", "Другое"]');
+
+        const I18N = {
+            ru: {
+                searchPlaceholder: 'Поиск в Google...',
+                searchPlaceholderAI: 'Поиск в Режиме ИИ Google...',
+                searchBtn: 'Искать',
+                aiBtn: 'Режим ИИ Google',
+                settingsBtn: 'Настройки оформления и календаря',
+                editBtn: 'Режим редактирования',
+                layoutBtn: 'Переключить вид',
+                weatherUpdating: 'Обновление...',
+                weatherNoData: 'Нет данных',
+                weatherErr: 'Ошибка',
+                weatherClear: 'Ясно',
+                weatherCloudy: 'Облачно',
+                weatherFog: 'Туман',
+                weatherRain: 'Дождь',
+                weatherSnow: 'Снег',
+                weatherShower: 'Ливень',
+                weatherThunder: 'Гроза',
+                calUpdating: 'Синхронизация...',
+                calEmpty: 'Нет запланированных событий на ближайшую неделю',
+                calNone: 'Событий нет',
+                calPrimary: '(Основной)',
+                calAll: 'Все мои календари',
+                calToday: 'Сегодня',
+                calTomorrow: 'Завтра',
+                calAllDay: 'Весь день',
+                addBtnText: 'Добавить',
+                editTooltip: 'Редактировать',
+                deleteTooltip: 'Удалить',
+                pinTitle: 'Введите код доступа',
+                pinCancel: 'Отмена',
+                pinSubmit: 'Войти',
+                pinWrong: 'Неверный код доступа!',
+                settingsTitle: 'Настройки страницы',
+                lblLanguage: 'Язык интерфейса',
+                lblCalSource: 'Источник Календаря Google',
+                lblTheme: 'Тема оформления',
+                optLight: 'Светлая',
+                optDark: 'Тёмная',
+                lblBlur: 'Размытие фона (Blur): ',
+                lblBgUrl: 'URL фонового изображения',
+                bgUrlPlaceholder: 'https://... (или оставьте стандартный)',
+                settingsClose: 'Закрыть',
+                settingsSave: 'Применить',
+                modalAddTitle: 'Добавить сервис',
+                modalEditTitle: 'Редактировать сервис',
+                lblSiteTitle: 'Название',
+                lblSiteUrl: 'URL Ссылка',
+                lblSiteCategory: 'Категория',
+                lblSiteColor: 'Цвет бренда',
+                lblSiteIcon: 'Выберите иконку',
+                serviceCancel: 'Отмена',
+                serviceSave: 'Сохранить',
+                modalAlertEmpty: 'Пожалуйста, заполните название и ссылку.',
+                allTab: 'Все',
+                addCatTooltip: 'Добавить категорию',
+                newCatTitle: 'Новая категория',
+                editCatTitle: 'Редактировать категорию',
+                lblCatName: 'Название категории',
+                catPlaceholder: 'Например: Учёба',
+                catSaveBtn: 'Сохранить',
+                catAddBtn: 'Добавить',
+                catDeleteConfirm: 'Удалить эту категорию?'
+            },
+            lv: {
+                searchPlaceholder: 'Meklēt Google...',
+                searchPlaceholderAI: 'Meklēt Google AI režīmā...',
+                searchBtn: 'Meklēt',
+                aiBtn: 'Google AI režīms',
+                settingsBtn: 'Dizaina un kalendāra iestatījumi',
+                editBtn: 'Rediģēšanas režīms',
+                layoutBtn: 'Pārslēgt skatu',
+                weatherUpdating: 'Atjaunina...',
+                weatherNoData: 'Nav datu',
+                weatherErr: 'Kļūda',
+                weatherClear: 'Skaidrs',
+                weatherCloudy: 'Mākoņains',
+                weatherFog: 'Migla',
+                weatherRain: 'Lietus',
+                weatherSnow: 'Sniegs',
+                weatherShower: 'Stiprs lietus',
+                weatherThunder: 'Pērkona negaiss',
+                calUpdating: 'Sinhronizē...',
+                calEmpty: 'Tuvākajā nedēļā nav plānotu notikumu',
+                calNone: 'Notikumu nav',
+                calPrimary: '(Galvenais)',
+                calAll: 'Visi mani kalendāri',
+                calToday: 'Šodien',
+                calTomorrow: 'Rīt',
+                calAllDay: 'Visu dienu',
+                addBtnText: 'Pievienot',
+                editTooltip: 'Rediģēt',
+                deleteTooltip: 'Dzēst',
+                pinTitle: 'Ievadiet piekļuves kodu',
+                pinCancel: 'Atcelt',
+                pinSubmit: 'Ienākt',
+                pinWrong: 'Nepareizs PIN kods!',
+                settingsTitle: 'Lapas iestatījumi',
+                lblLanguage: 'Saskarnes valoda',
+                lblCalSource: 'Google kalendāra avots',
+                lblTheme: 'Noformējuma motīvs',
+                optLight: 'Gaišs',
+                optDark: 'Tumšs',
+                lblBlur: 'Fona izplūdums (Blur): ',
+                lblBgUrl: 'Fona attēla URL',
+                bgUrlPlaceholder: 'https://... (vai atstājiet noklusējumu)',
+                settingsClose: 'Aizvērt',
+                settingsSave: 'Lietot',
+                modalAddTitle: 'Pievienot servisu',
+                modalEditTitle: 'Rediģēt servisu',
+                lblSiteTitle: 'Nosaukums',
+                lblSiteUrl: 'URL saite',
+                lblSiteCategory: 'Kategorija',
+                lblSiteColor: 'Zīmola krāsa',
+                lblSiteIcon: 'Izvēlieties ikonu',
+                serviceCancel: 'Atcelt',
+                serviceSave: 'Saglabāt',
+                modalAlertEmpty: 'Lūdzu, aizpildiet nosaukumu un saiti.',
+                allTab: 'Visi',
+                addCatTooltip: 'Pievienot kategoriju',
+                newCatTitle: 'Jauna kategorija',
+                editCatTitle: 'Rediģēt kategoriju',
+                lblCatName: 'Kategorijas nosaukums',
+                catPlaceholder: 'Piemēram: Mācības',
+                catSaveBtn: 'Saglabāt',
+                catAddBtn: 'Pievienot',
+                catDeleteConfirm: 'Vai tiešām dzēst šo kategoriju?'
+            }
+        };
 
         const AVAILABLE_ICONS = [
-            'info', 'calendar_check', 'mail', 'calendar_month', 'task_alt', 'lightbulb', 'cloud', 'web',
+            'mail', 'calendar_month', 'task_alt', 'lightbulb', 'cloud', 'web',
             'description', 'table_view', 'slideshow', 'format_list_bulleted', 'photo',
             'translate', 'videocam', 'chat', 'play_circle', 'library_music', 'map',
             'public', 'shop', 'newspaper', 'contacts', 'password', 'account_balance_wallet',
@@ -710,21 +1041,214 @@
             'fitness_center', 'restaurant', 'local_cafe', 'flight_takeoff', 'directions_car',
             'train', 'local_shipping', 'security', 'verified', 'language', 'extension',
             'bolt', 'science', 'psychology', 'construction', 'dns', 'router', 'devices',
-            'phone_iphone', 'watch', 'laptop', 'tv', 'speaker', 'videogame_asset', 'casino', 'pest_control',
-            'payments', 'receipt_long', 'analytics', 'trending_up', 'savings', 'account_balance',
-            'storefront', 'inventory_2', 'badge', 'support_agent', 'campaign', 'pie_chart',
-            'school', 'history_edu', 'import_contacts', 'emoji_objects', 'verified_user',
-            'shield', 'lock', 'key', 'vpn_key', 'hub', 'lan', 'wifi',
-            'storage', 'cloud_sync', 'download', 'upload', 'sync', 'refresh', 'update',
-            'domain', 'apartment', 'location_city', 'agriculture', 'factory', 'warehouse'
+            'phone_iphone', 'watch', 'laptop', 'tv', 'speaker', 'payments', 'receipt_long'
         ];
 
+        let currentLang = localStorage.getItem('homepage_lang') || 'ru';
         let isEditMode = false;
         let selectedIcon = 'link';
         let currentServices = [];
+        let currentCategory = localStorage.getItem('homepage_selected_category') || 'Все';
         let editingIndex = null;
+        let editingCatOldName = null;
         let draggedIndex = null;
         let isDragging = false;
+        let isAIMode = false;
+
+        let draggedCatIndex = null;
+        let isCatDragging = false;
+
+        function t(key) {
+            return (I18N[currentLang] && I18N[currentLang][key]) ? I18N[currentLang][key] : (I18N['ru'][key] || key);
+        }
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('homepage_lang', lang);
+            applyLanguage();
+        }
+
+        function applyLanguage() {
+            document.documentElement.lang = currentLang;
+            const input = document.getElementById('searchInput');
+            input.placeholder = isAIMode ? t('searchPlaceholderAI') : t('searchPlaceholder');
+            
+            document.getElementById('searchSubmitBtn').title = t('searchBtn');
+            document.getElementById('aiToggleBtn').title = t('aiBtn');
+            document.getElementById('settingsBtn').title = t('settingsBtn');
+            document.getElementById('editModeToggleBtn').title = t('editBtn');
+            document.getElementById('layoutToggleBtn').title = t('layoutBtn');
+
+            document.getElementById('pinModalTitle').textContent = t('pinTitle');
+            document.getElementById('pinCancelBtn').textContent = t('pinCancel');
+            document.getElementById('pinSubmitBtn').textContent = t('pinSubmit');
+
+            document.getElementById('lblCatName').textContent = t('lblCatName');
+            document.getElementById('categoryNameInput').placeholder = t('catPlaceholder');
+            document.getElementById('catCancelBtn').textContent = t('pinCancel');
+
+            if (editingCatOldName) {
+                document.getElementById('catModalTitle').textContent = t('editCatTitle');
+                document.getElementById('catSaveBtn').textContent = t('catSaveBtn');
+            } else {
+                document.getElementById('catModalTitle').textContent = t('newCatTitle');
+                document.getElementById('catSaveBtn').textContent = t('catAddBtn');
+            }
+
+            document.getElementById('settingsModalTitle').textContent = t('settingsTitle');
+            document.getElementById('lblLanguage').textContent = t('lblLanguage');
+            document.getElementById('lblCalSource').textContent = t('lblCalSource');
+            document.getElementById('lblTheme').textContent = t('lblTheme');
+            document.getElementById('optLight').textContent = t('optLight');
+            document.getElementById('optDark').textContent = t('optDark');
+            document.getElementById('lblBlur').innerHTML = `${t('lblBlur')}<span id="blurVal">${localStorage.getItem('homepage_blur') || 10}</span>px`;
+            document.getElementById('lblBgUrl').textContent = t('lblBgUrl');
+            document.getElementById('bgUrlInput').placeholder = t('bgUrlPlaceholder');
+            document.getElementById('settingsCloseBtn').textContent = t('settingsClose');
+            document.getElementById('settingsSaveBtn').textContent = t('settingsSave');
+
+            document.getElementById('lblSiteTitle').textContent = t('lblSiteTitle');
+            document.getElementById('lblSiteUrl').textContent = t('lblSiteUrl');
+            document.getElementById('lblSiteCategory').textContent = t('lblSiteCategory');
+            document.getElementById('lblSiteColor').textContent = t('lblSiteColor');
+            document.getElementById('lblSiteIcon').textContent = t('lblSiteIcon');
+            document.getElementById('serviceCancelBtn').textContent = t('serviceCancel');
+            document.getElementById('serviceSaveBtn').textContent = t('serviceSave');
+
+            renderCategoryTabs();
+            populateCategorySelect();
+            updateClock();
+            fetchWeather();
+            fetchCalendarEvents();
+            renderCards();
+        }
+
+        async function fetchCategories() {
+            try {
+                const res = await fetch(`${SCRIPT_URL}?action=get_categories&t=${Date.now()}`);
+                const data = await res.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    remoteCategories = data;
+                    localStorage.setItem('homepage_remote_categories', JSON.stringify(data));
+                    renderCategoryTabs();
+                    populateCategorySelect();
+                }
+            } catch (e) {
+                console.warn('Sync categories failed:', e);
+            }
+        }
+
+        function renderCategoryTabs() {
+            const nav = document.getElementById('categoriesNav');
+            nav.innerHTML = '';
+
+            // Таб 'Все'
+            const allWrap = document.createElement('div');
+            allWrap.className = 'category-tab-wrapper all-tab-wrap';
+
+            const allBtn = document.createElement('button');
+            allBtn.className = `category-tab all-tab ${currentCategory === 'Все' ? 'active' : ''}`;
+            allBtn.textContent = t('allTab');
+            allBtn.onclick = () => setCategory('Все');
+            allWrap.appendChild(allBtn);
+            nav.appendChild(allWrap);
+
+            // Табы из таблицы с поддержкой Drag & Drop
+            remoteCategories.forEach((cat, index) => {
+                const tabWrap = document.createElement('div');
+                tabWrap.className = 'category-tab-wrapper';
+                tabWrap.setAttribute('draggable', isEditMode ? 'true' : 'false');
+
+                tabWrap.addEventListener('dragstart', (e) => {
+                    if (!isEditMode) return;
+                    draggedCatIndex = index;
+                    isCatDragging = true;
+                    tabWrap.classList.add('dragging');
+                    e.dataTransfer.effectAllowed = 'move';
+                    e.dataTransfer.setData('text/plain', index);
+                });
+
+                tabWrap.addEventListener('dragend', () => {
+                    tabWrap.classList.remove('dragging');
+                    document.querySelectorAll('.category-tab-wrapper').forEach(el => el.classList.remove('drag-over'));
+                    setTimeout(() => { isCatDragging = false; }, 50);
+                });
+
+                tabWrap.addEventListener('dragover', (e) => {
+                    if (!isEditMode) return;
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
+                    if (draggedCatIndex !== index) tabWrap.classList.add('drag-over');
+                });
+
+                tabWrap.addEventListener('dragleave', () => tabWrap.classList.remove('drag-over'));
+
+                tabWrap.addEventListener('drop', (e) => {
+                    if (!isEditMode) return;
+                    e.preventDefault();
+                    tabWrap.classList.remove('drag-over');
+
+                    if (draggedCatIndex !== null && draggedCatIndex !== index) {
+                        const movedCat = remoteCategories.splice(draggedCatIndex, 1)[0];
+                        remoteCategories.splice(index, 0, movedCat);
+
+                        localStorage.setItem('homepage_remote_categories', JSON.stringify(remoteCategories));
+                        renderCategoryTabs();
+                        populateCategorySelect();
+
+                        sendToGoogleScript({
+                            action: 'reorder_categories',
+                            data: JSON.stringify(remoteCategories),
+                            t: Date.now()
+                        });
+                    }
+                });
+
+                const btn = document.createElement('button');
+                btn.className = `category-tab ${cat === currentCategory ? 'active' : ''}`;
+                btn.innerHTML = `<span>${cat}</span>`;
+                btn.onclick = () => {
+                    if (!isCatDragging) setCategory(cat);
+                };
+
+                const actions = document.createElement('div');
+                actions.className = 'cat-actions';
+                actions.innerHTML = `
+                    <button type="button" class="cat-mini-btn edit" title="${t('editTooltip')}" onclick="openEditCategoryModal(event, '${cat}')">
+                        <span class="material-symbols-outlined">edit</span>
+                    </button>
+                    <button type="button" class="cat-mini-btn delete" title="${t('deleteTooltip')}" onclick="deleteCategory(event, '${cat}')">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                `;
+
+                btn.appendChild(actions);
+                tabWrap.appendChild(btn);
+                nav.appendChild(tabWrap);
+            });
+
+            // Кнопка '+' для добавления категории
+            const addBtn = document.createElement('button');
+            addBtn.className = 'category-add-tab-btn';
+            addBtn.title = t('addCatTooltip');
+            addBtn.onclick = openAddCategoryModal;
+            addBtn.innerHTML = '<span class="material-symbols-outlined">add</span>';
+            nav.appendChild(addBtn);
+        }
+
+        function populateCategorySelect() {
+            const select = document.getElementById('siteCategory');
+            const prevVal = select.value || (remoteCategories[0] || 'Личное');
+            select.innerHTML = '';
+            
+            remoteCategories.forEach(cat => {
+                const opt = document.createElement('option');
+                opt.value = cat;
+                opt.textContent = cat;
+                select.appendChild(opt);
+            });
+            select.value = prevVal;
+        }
 
         function sendToGoogleScript(params) {
             const query = new URLSearchParams(params).toString();
@@ -740,54 +1264,59 @@
                 } catch (e) {
                     currentServices = [];
                 }
-            } else {
-                currentServices = [];
             }
             renderCards();
 
             try {
                 const response = await fetch(SCRIPT_URL + '?t=' + Date.now());
                 const data = await response.json();
-                
                 if (Array.isArray(data)) {
                     currentServices = data;
                     localStorage.setItem('homepage_links_db', JSON.stringify(data));
                     renderCards();
                 }
             } catch (err) {
-                console.warn('Фоновое обновление пропущено:', err);
+                console.warn('Sync links failed:', err);
             }
+        }
+
+        function setCategory(catKey) {
+            currentCategory = catKey;
+            localStorage.setItem('homepage_selected_category', catKey);
+            renderCategoryTabs();
+            renderCards();
         }
 
         function renderCards() {
             const container = document.getElementById('cardsContainer');
             container.innerHTML = '';
 
-            // 1. Карточки сервисов
-            currentServices.forEach((item, index) => {
+            const filteredServices = currentServices.filter(item => {
+                if (currentCategory === 'Все') return true;
+                return (item.category || 'Личное') === currentCategory;
+            });
+
+            filteredServices.forEach((item) => {
+                const realIndex = currentServices.indexOf(item);
                 const card = document.createElement('a');
                 card.href = item.url;
                 card.target = '_blank';
-                card.id = `card-${index}`;
+                card.id = `card-${realIndex}`;
                 card.className = 'service-card';
                 card.setAttribute('draggable', isEditMode ? 'true' : 'false');
                 card.style.setProperty('--brand-color', item.color || '#1a73e8');
 
-                // Предотвращение перехода по ссылке в режиме редактирования или перетаскивания
                 card.addEventListener('click', (e) => {
-                    if (isDragging || isEditMode) {
-                        e.preventDefault();
-                    }
+                    if (isDragging || isEditMode) e.preventDefault();
                 });
 
-                // Drag and Drop события
                 card.addEventListener('dragstart', (e) => {
                     if (!isEditMode) return;
-                    draggedIndex = index;
+                    draggedIndex = realIndex;
                     isDragging = true;
                     card.classList.add('dragging');
                     e.dataTransfer.effectAllowed = 'move';
-                    e.dataTransfer.setData('text/plain', index);
+                    e.dataTransfer.setData('text/plain', realIndex);
                 });
 
                 card.addEventListener('dragend', () => {
@@ -800,23 +1329,19 @@
                     if (!isEditMode) return;
                     e.preventDefault();
                     e.dataTransfer.dropEffect = 'move';
-                    if (draggedIndex !== index) {
-                        card.classList.add('drag-over');
-                    }
+                    if (draggedIndex !== realIndex) card.classList.add('drag-over');
                 });
 
-                card.addEventListener('dragleave', () => {
-                    card.classList.remove('drag-over');
-                });
+                card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
 
                 card.addEventListener('drop', (e) => {
                     if (!isEditMode) return;
                     e.preventDefault();
                     card.classList.remove('drag-over');
                     
-                    if (draggedIndex !== null && draggedIndex !== index) {
+                    if (draggedIndex !== null && draggedIndex !== realIndex) {
                         const movedItem = currentServices.splice(draggedIndex, 1)[0];
-                        currentServices.splice(index, 0, movedItem);
+                        currentServices.splice(realIndex, 0, movedItem);
 
                         localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
                         renderCards();
@@ -831,10 +1356,10 @@
 
                 card.innerHTML = `
                     <div class="card-actions-bar">
-                        <button type="button" class="action-mini-btn edit" title="Редактировать" onclick="openEditServiceModal(event, ${index})">
+                        <button type="button" class="action-mini-btn edit" title="${t('editTooltip')}" onclick="openEditServiceModal(event, ${realIndex})">
                             <span class="material-symbols-outlined">edit</span>
                         </button>
-                        <button type="button" class="action-mini-btn delete" title="Удалить" onclick="deleteService(event, ${index})">
+                        <button type="button" class="action-mini-btn delete" title="${t('deleteTooltip')}" onclick="deleteService(event, ${realIndex})">
                             <span class="material-symbols-outlined">close</span>
                         </button>
                     </div>
@@ -844,7 +1369,6 @@
                 container.appendChild(card);
             });
 
-            // 2. Добавление карточки "+ Добавить" при активном режиме редактирования
             if (isEditMode) {
                 const addCard = document.createElement('div');
                 addCard.className = 'service-card add-card-btn';
@@ -852,23 +1376,21 @@
                 addCard.onclick = openAddServiceModal;
                 addCard.innerHTML = `
                     <span class="material-symbols-outlined">add_circle</span>
-                    <span class="service-title">Добавить</span>
+                    <span class="service-title">${t('addBtnText')}</span>
                 `;
                 container.appendChild(addCard);
             }
         }
 
-        // Обработка клика по кнопке режима редактирования
         function handleEditModeClick() {
             if (isEditMode) {
-                // Если режим активен — просто выключаем его
                 isEditMode = false;
                 document.body.classList.remove('edit-mode');
                 document.getElementById('editModeToggleBtn').classList.remove('active-mode');
                 document.getElementById('editModeIcon').textContent = 'tune';
+                renderCategoryTabs();
                 renderCards();
             } else {
-                // Если не активен — запрашиваем PIN
                 openPinModal();
             }
         }
@@ -891,9 +1413,10 @@
                 document.body.classList.add('edit-mode');
                 document.getElementById('editModeToggleBtn').classList.add('active-mode');
                 document.getElementById('editModeIcon').textContent = 'check';
+                renderCategoryTabs();
                 renderCards();
             } else {
-                alert('Неверный код доступа!');
+                alert(t('pinWrong'));
                 document.getElementById('pinInput').value = '';
                 document.getElementById('pinInput').focus();
             }
@@ -903,33 +1426,125 @@
             if (e.key === 'Enter') verifyPin();
         });
 
-        // Удаление карточки
-        function deleteService(event, index) {
+        // --- УПРАВЛЕНИЕ КАТЕГОРИЯМИ ---
+
+        function openAddCategoryModal() {
+            editingCatOldName = null;
+            document.getElementById('catModalTitle').textContent = t('newCatTitle');
+            document.getElementById('catModalIcon').textContent = 'playlist_add';
+            document.getElementById('catSaveBtn').textContent = t('catAddBtn');
+            document.getElementById('categoryNameInput').value = '';
+            document.getElementById('categoryNameInput').placeholder = t('catPlaceholder');
+            document.getElementById('categoryModalOverlay').classList.add('active');
+            document.getElementById('categoryNameInput').focus();
+        }
+
+        function openEditCategoryModal(event, catName) {
+            event.preventDefault();
+            event.stopPropagation();
+            editingCatOldName = catName;
+            document.getElementById('catModalTitle').textContent = t('editCatTitle');
+            document.getElementById('catModalIcon').textContent = 'edit';
+            document.getElementById('catSaveBtn').textContent = t('catSaveBtn');
+            document.getElementById('categoryNameInput').value = catName;
+            document.getElementById('categoryNameInput').placeholder = t('catPlaceholder');
+            document.getElementById('categoryModalOverlay').classList.add('active');
+            document.getElementById('categoryNameInput').focus();
+        }
+
+        function closeCategoryModal() {
+            document.getElementById('categoryModalOverlay').classList.remove('active');
+            editingCatOldName = null;
+        }
+
+        document.getElementById('categoryNameInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') saveCategoryModal();
+        });
+
+        function saveCategoryModal() {
+            const catName = document.getElementById('categoryNameInput').value.trim();
+            if (!catName) return;
+
+            if (editingCatOldName) {
+                const idx = remoteCategories.indexOf(editingCatOldName);
+                if (idx !== -1) {
+                    remoteCategories[idx] = catName;
+
+                    currentServices.forEach(item => {
+                        if (item.category === editingCatOldName) {
+                            item.category = catName;
+                        }
+                    });
+                    localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
+
+                    if (currentCategory === editingCatOldName) {
+                        currentCategory = catName;
+                        localStorage.setItem('homepage_selected_category', catName);
+                    }
+
+                    localStorage.setItem('homepage_remote_categories', JSON.stringify(remoteCategories));
+                    renderCategoryTabs();
+                    populateCategorySelect();
+                    renderCards();
+
+                    sendToGoogleScript({
+                        action: 'edit_category',
+                        oldName: editingCatOldName,
+                        newName: catName,
+                        t: Date.now()
+                    });
+                }
+            } else {
+                if (!remoteCategories.includes(catName)) {
+                    remoteCategories.push(catName);
+                    localStorage.setItem('homepage_remote_categories', JSON.stringify(remoteCategories));
+                    renderCategoryTabs();
+                    populateCategorySelect();
+
+                    sendToGoogleScript({
+                        action: 'add_category',
+                        name: catName,
+                        t: Date.now()
+                    });
+                }
+                setCategory(catName);
+            }
+
+            closeCategoryModal();
+        }
+
+        function deleteCategory(event, catName) {
             event.preventDefault();
             event.stopPropagation();
 
-            const cardElement = document.getElementById(`card-${index}`);
-            if (cardElement) {
-                cardElement.classList.add('removing');
+            remoteCategories = remoteCategories.filter(c => c !== catName);
+            localStorage.setItem('homepage_remote_categories', JSON.stringify(remoteCategories));
+
+            const fallback = remoteCategories[0] || 'Личное';
+            currentServices.forEach(item => {
+                if (item.category === catName) {
+                    item.category = fallback;
+                }
+            });
+            localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
+
+            if (currentCategory === catName) {
+                setCategory('Все');
+            } else {
+                renderCategoryTabs();
+                populateCategorySelect();
+                renderCards();
             }
 
-            const target = currentServices[index];
-
-            setTimeout(() => {
-                currentServices.splice(index, 1);
-                localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
-                renderCards();
-            }, 180);
-
             sendToGoogleScript({
-                action: 'delete',
-                id: target.id || '',
-                url: target.url,
+                action: 'delete_category',
+                name: catName,
                 t: Date.now()
             });
         }
 
-        // Модальное окно (Добавление / Редактирование)
+        // --- УПРАВЛЕНИЕ ССЫЛКАМИ (КУБИКАМИ) ---
+
         function initIconsGrid() {
             const grid = document.getElementById('iconsGrid');
             grid.innerHTML = '';
@@ -948,10 +1563,12 @@
 
         function openAddServiceModal() {
             editingIndex = null;
-            document.getElementById('modalHeaderText').textContent = 'Добавить сервис';
+            document.getElementById('modalHeaderText').textContent = t('modalAddTitle');
             document.getElementById('modalHeaderIcon').textContent = 'add_link';
             document.getElementById('siteTitle').value = '';
             document.getElementById('siteUrl').value = '';
+            populateCategorySelect();
+            document.getElementById('siteCategory').value = currentCategory === 'Все' ? (remoteCategories[0] || 'Личное') : currentCategory;
             document.getElementById('siteColor').value = '#1a73e8';
             document.getElementById('siteColorHex').textContent = '#1a73e8';
             selectedIcon = 'link';
@@ -966,10 +1583,12 @@
             editingIndex = index;
             const item = currentServices[index];
 
-            document.getElementById('modalHeaderText').textContent = 'Редактировать сервис';
+            document.getElementById('modalHeaderText').textContent = t('modalEditTitle');
             document.getElementById('modalHeaderIcon').textContent = 'edit';
             document.getElementById('siteTitle').value = item.title;
             document.getElementById('siteUrl').value = item.url;
+            populateCategorySelect();
+            document.getElementById('siteCategory').value = item.category || (remoteCategories[0] || 'Личное');
             document.getElementById('siteColor').value = item.color || '#1a73e8';
             document.getElementById('siteColorHex').textContent = item.color || '#1a73e8';
             selectedIcon = item.icon || 'link';
@@ -990,10 +1609,11 @@
         function saveServiceModal() {
             const title = document.getElementById('siteTitle').value.trim();
             let url = document.getElementById('siteUrl').value.trim();
+            const category = document.getElementById('siteCategory').value;
             const color = document.getElementById('siteColor').value;
 
             if (!title || !url) {
-                alert('Пожалуйста, заполните название и ссылку.');
+                alert(t('modalAlertEmpty'));
                 return;
             }
 
@@ -1002,10 +1622,10 @@
             }
 
             if (editingIndex !== null) {
-                // Режим обновления
                 const target = currentServices[editingIndex];
                 target.title = title;
                 target.url = url;
+                target.category = category;
                 target.color = color;
                 target.icon = selectedIcon;
 
@@ -1018,14 +1638,14 @@
                     id: target.id || '',
                     title: title,
                     url: url,
+                    category: category,
                     icon: selectedIcon,
                     color: color,
                     t: Date.now()
                 });
             } else {
-                // Режим добавления
-                const uniqueId = 'id_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-                const newLink = { id: uniqueId, title: title, url: url, icon: selectedIcon, color: color };
+                const uniqueId = 'id_' + Date.now();
+                const newLink = { id: uniqueId, title: title, url: url, category: category, icon: selectedIcon, color: color };
                 
                 currentServices.push(newLink);
                 localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
@@ -1037,6 +1657,7 @@
                     id: uniqueId,
                     title: title,
                     url: url,
+                    category: category,
                     icon: selectedIcon,
                     color: color,
                     t: Date.now()
@@ -1044,12 +1665,209 @@
             }
         }
 
-        document.getElementById('modalOverlay').addEventListener('click', (e) => {
-            if (e.target.id === 'modalOverlay') closeServiceModal();
-        });
-        document.getElementById('pinModalOverlay').addEventListener('click', (e) => {
-            if (e.target.id === 'pinModalOverlay') closePinModal();
-        });
+        function deleteService(event, index) {
+            event.preventDefault();
+            event.stopPropagation();
+            const target = currentServices[index];
+            currentServices.splice(index, 1);
+            localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
+            renderCards();
+
+            sendToGoogleScript({
+                action: 'delete',
+                id: target.id || '',
+                url: target.url,
+                t: Date.now()
+            });
+        }
+
+        // --- НАСТРОЙКИ ---
+
+        async function openSettingsModal() {
+            document.getElementById('settingsModalOverlay').classList.add('active');
+            document.getElementById('langSelect').value = currentLang;
+            document.getElementById('themeSelect').value = localStorage.getItem('homepage_theme') || 'light';
+            document.getElementById('blurRange').value = localStorage.getItem('homepage_blur') || 10;
+            document.getElementById('blurVal').textContent = localStorage.getItem('homepage_blur') || 10;
+            document.getElementById('bgUrlInput').value = localStorage.getItem('homepage_custom_bg') || '';
+
+            const calSelect = document.getElementById('calendarSelect');
+            const savedCal = localStorage.getItem('homepage_selected_calendar') || 'all';
+            
+            try {
+                const res = await fetch(`${SCRIPT_URL}?action=get_calendar_list&t=${Date.now()}`);
+                const list = await res.json();
+                if (Array.isArray(list) && list.length > 0) {
+                    calSelect.innerHTML = `<option value="all">${t('calAll')}</option>`;
+                    list.forEach(c => {
+                        const opt = document.createElement('option');
+                        opt.value = c.id;
+                        opt.textContent = `${c.name} ${c.isPrimary ? t('calPrimary') : ''}`;
+                        if (c.id === savedCal) opt.selected = true;
+                        calSelect.appendChild(opt);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settingsModalOverlay').classList.remove('active');
+        }
+
+        function changeTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.add('dark-theme');
+            } else {
+                document.body.classList.remove('dark-theme');
+            }
+        }
+
+        function changeBlur(val) {
+            document.documentElement.style.setProperty('--bg-blur', `${val}px`);
+            document.getElementById('blurVal').textContent = val;
+        }
+
+        function saveSettings() {
+            const lang = document.getElementById('langSelect').value;
+            const theme = document.getElementById('themeSelect').value;
+            const blur = document.getElementById('blurRange').value;
+            const bgUrl = document.getElementById('bgUrlInput').value.trim();
+            const calId = document.getElementById('calendarSelect').value;
+
+            localStorage.setItem('homepage_theme', theme);
+            localStorage.setItem('homepage_blur', blur);
+            localStorage.setItem('homepage_custom_bg', bgUrl);
+            localStorage.setItem('homepage_selected_calendar', calId);
+
+            changeTheme(theme);
+            changeBlur(blur);
+
+            if (bgUrl) {
+                document.getElementById('bgLayer').style.backgroundImage = `url('${bgUrl}')`;
+            } else {
+                document.getElementById('bgLayer').style.backgroundImage = "url('Gemini_Generated_Image_.jpg')";
+            }
+
+            closeSettingsModal();
+            changeLanguage(lang);
+        }
+
+        function loadSavedSettings() {
+            const savedTheme = localStorage.getItem('homepage_theme') || 'light';
+            const savedBlur = localStorage.getItem('homepage_blur') || '10';
+            const savedBg = localStorage.getItem('homepage_custom_bg') || '';
+
+            changeTheme(savedTheme);
+            changeBlur(savedBlur);
+
+            if (savedBg) {
+                document.getElementById('bgLayer').style.backgroundImage = `url('${savedBg}')`;
+            }
+        }
+
+        async function fetchWeather(manual = false) {
+            const descElem = document.getElementById('weatherDesc');
+            if (manual) descElem.textContent = t('weatherUpdating');
+
+            try {
+                const ipRes = await fetch('https://get.geojs.io/v1/ip/geo.json');
+                const ipData = await ipRes.json();
+                if (ipData.latitude && ipData.longitude) {
+                    await updateWeatherFromCoords(ipData.latitude, ipData.longitude);
+                    return;
+                }
+            } catch (e) {}
+
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    async (pos) => {
+                        await updateWeatherFromCoords(pos.coords.latitude, pos.coords.longitude);
+                    },
+                    async () => {
+                        await updateWeatherFromCoords(56.9496, 24.1052);
+                    },
+                    { timeout: 3000 }
+                );
+            } else {
+                await updateWeatherFromCoords(56.9496, 24.1052);
+            }
+        }
+
+        async function updateWeatherFromCoords(lat, lon) {
+            const tempElem = document.getElementById('weatherTemp');
+            const descElem = document.getElementById('weatherDesc');
+            const iconElem = document.getElementById('weatherIcon');
+
+            try {
+                const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+                const data = await res.json();
+                
+                if (!data.current_weather) {
+                    descElem.textContent = t('weatherNoData');
+                    return;
+                }
+
+                const cw = data.current_weather;
+                const temp = Math.round(cw.temperature);
+                tempElem.textContent = `${temp > 0 ? '+' : ''}${temp}°C`;
+
+                const code = cw.weathercode;
+                let desc = t('weatherClear');
+                let icon = 'wb_sunny';
+
+                if (code >= 1 && code <= 3) { desc = t('weatherCloudy'); icon = 'partly_cloudy_day'; }
+                else if (code >= 45 && code <= 48) { desc = t('weatherFog'); icon = 'foggy'; }
+                else if (code >= 51 && code <= 67) { desc = t('weatherRain'); icon = 'rainy'; }
+                else if (code >= 71 && code <= 77) { desc = t('weatherSnow'); icon = 'ac_unit'; }
+                else if (code >= 80 && code <= 82) { desc = t('weatherShower'); icon = 'shower'; }
+                else if (code >= 95) { desc = t('weatherThunder'); icon = 'thunderstorm'; }
+
+                descElem.textContent = desc;
+                iconElem.textContent = icon;
+            } catch (err) {
+                descElem.textContent = t('weatherErr');
+            }
+        }
+
+        async function fetchCalendarEvents(manual = false) {
+            const calText = document.getElementById('calendarEventText');
+            if (manual) calText.textContent = t('calUpdating');
+
+            const selectedCal = localStorage.getItem('homepage_selected_calendar') || 'all';
+
+            try {
+                const res = await fetch(`${SCRIPT_URL}?action=get_calendar&calendarId=${encodeURIComponent(selectedCal)}&t=${Date.now()}`);
+                const events = await res.json();
+                
+                if (Array.isArray(events) && events.length > 0) {
+                    const first = events[0];
+                    const eventDate = new Date(first.start);
+                    const now = new Date();
+
+                    const isToday = eventDate.toDateString() === now.toDateString();
+                    const tomorrow = new Date();
+                    tomorrow.setDate(now.getDate() + 1);
+                    const isTomorrow = eventDate.toDateString() === tomorrow.toDateString();
+
+                    let dateLabel = '';
+                    if (isToday) {
+                        dateLabel = t('calToday');
+                    } else if (isTomorrow) {
+                        dateLabel = t('calTomorrow');
+                    } else {
+                        dateLabel = eventDate.toLocaleDateString(currentLang === 'lv' ? 'lv-LV' : 'ru-RU', { day: 'numeric', month: 'short' });
+                    }
+
+                    const timeStr = first.isAllDay ? t('calAllDay') : eventDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                    calText.innerHTML = `<span class="cal-badge" title="${first.calName}">${first.calName}</span> <span><b>${dateLabel}, ${timeStr}</b> — ${first.title}</span>`;
+                } else {
+                    calText.textContent = t('calEmpty');
+                }
+            } catch (e) {
+                calText.textContent = t('calNone');
+            }
+        }
 
         function updateClock() {
             const now = new Date();
@@ -1058,20 +1876,15 @@
             document.getElementById('clockTime').textContent = `${hours}:${minutes}`;
 
             const options = { weekday: 'long', day: 'numeric', month: 'long' };
-            document.getElementById('clockDate').textContent = now.toLocaleDateString('ru-RU', options);
+            document.getElementById('clockDate').textContent = now.toLocaleDateString(currentLang === 'lv' ? 'lv-LV' : 'ru-RU', options);
         }
-
-        updateClock();
-        setInterval(updateClock, 1000);
-
-        let isAIMode = false;
 
         function toggleAIMode() {
             isAIMode = !isAIMode;
             const btn = document.getElementById('aiToggleBtn');
             const searchBox = document.getElementById('searchForm');
             const input = document.getElementById('searchInput');
-            
+
             const udmParam = document.getElementById('udmParam');
             const aepParam = document.getElementById('aepParam');
             const ntcParam = document.getElementById('ntcParam');
@@ -1079,16 +1892,14 @@
             if (isAIMode) {
                 btn.classList.add('active');
                 searchBox.classList.add('ai-mode');
-                input.placeholder = 'Поиск в Режиме ИИ Google...';
-                
+                input.placeholder = t('searchPlaceholderAI');
                 udmParam.disabled = false;
                 aepParam.disabled = false;
                 ntcParam.disabled = false;
             } else {
                 btn.classList.remove('active');
                 searchBox.classList.remove('ai-mode');
-                input.placeholder = 'Поиск в Google...';
-                
+                input.placeholder = t('searchPlaceholder');
                 udmParam.disabled = true;
                 aepParam.disabled = true;
                 ntcParam.disabled = true;
@@ -1116,8 +1927,19 @@
             applyLayout(newMode);
         }
 
+        window.onclick = function(e) {
+            if (e.target.classList.contains('modal-overlay')) {
+                e.target.classList.remove('active');
+            }
+        };
+
+        // Инициализация
+        loadSavedSettings();
+        applyLanguage();
+        setInterval(updateClock, 1000);
         const savedLayout = localStorage.getItem('homepage_layout_second') || 'grid';
         applyLayout(savedLayout);
+        fetchCategories();
         fetchServices();
     </script>
 </body>
